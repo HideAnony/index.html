@@ -141,6 +141,30 @@ button{background:transparent;color:inherit;font:inherit}
   }
 }
 
+/* Cyber Defender Idle Panel Animations */
+@keyframes cdRadarBeam{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes cdThreatIncoming{
+  0%{transform:translate(68px,-26px);opacity:0}
+  20%{opacity:1}
+  72%{transform:translate(14px,-4px);opacity:1}
+  88%{transform:translate(24px,-16px) scale(1.4);opacity:.7}
+  100%{transform:translate(32px,-24px) scale(.3);opacity:0}
+}
+@keyframes cdThreatIncomingLow{
+  0%{transform:translate(72px,24px);opacity:0}
+  20%{opacity:1}
+  72%{transform:translate(16px,4px);opacity:1}
+  88%{transform:translate(26px,15px) scale(1.4);opacity:.7}
+  100%{transform:translate(34px,23px) scale(.3);opacity:0}
+}
+@keyframes cdPingDot{
+  0%,100%{opacity:.25;transform:scale(.8)}
+  50%{opacity:1;transform:scale(1.25)}
+}
+
 .page{
   max-width:1080px;
   margin:28px auto;
@@ -1115,7 +1139,7 @@ li{margin:4px 0;color:#cbd5e1}
 }
 .orbit-stage.is-open .orbit-link{width:56px}
 
-/* Content Panels */
+/* Content Panels & Cyber Defender Idle Panel */
 .orbit-intro,.orbit-detail{
   position:absolute;top:50%;left:315px;right:30px;transform:translateY(-50%);
 }
@@ -1124,8 +1148,123 @@ li{margin:4px 0;color:#cbd5e1}
   left:30px;right:315px;
 }
 
-.orbit-intro{transition:opacity .4s ease;pointer-events:none}
-.orbit-stage.is-open .orbit-intro{opacity:0}
+/* Cyber Defender Idle Container (shown until item is clicked) */
+.orbit-intro{
+  transition:opacity .38s ease, transform .38s ease;
+  pointer-events:none;
+  background:linear-gradient(145deg, rgba(8,21,36,.88), rgba(4,12,24,.94));
+  border:1px solid rgba(0,229,255,.32);
+  border-radius:16px;
+  padding:22px 24px;
+  box-shadow:0 12px 34px rgba(0,0,0,.45), inset 0 0 24px rgba(0,229,255,.06);
+}
+.orbit-stage.is-open .orbit-intro{
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-50%) scale(.96);
+}
+
+.cd-defender-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-top:16px;
+  padding:14px 16px;
+  border-radius:12px;
+  background:rgba(4,10,20,.88);
+  border:1px solid rgba(0,229,255,.28);
+  position:relative;
+  overflow:hidden;
+}
+.cd-defender-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+  background-size:18px 18px;
+  pointer-events:none;
+}
+.cd-visual{
+  position:relative;
+  flex-shrink:0;
+  width:154px;
+  height:112px;
+}
+.cd-svg{
+  width:154px;
+  height:112px;
+  display:block;
+  overflow:visible;
+}
+.cd-radar-sweep{
+  transform-origin:52px 56px;
+  animation:cdRadarBeam 4.5s linear infinite;
+}
+.cd-shield-pulse{
+  transform-origin:52px 56px;
+  animation:shieldPulse 2.4s ease-in-out infinite;
+}
+.cd-pkt-1{
+  animation:cdThreatIncoming 2.2s linear infinite;
+}
+.cd-pkt-2{
+  animation:cdThreatIncomingLow 2.2s linear infinite;
+  animation-delay:-1.1s;
+}
+.cd-ping-1{animation:cdPingDot 1.8s infinite}
+.cd-ping-2{animation:cdPingDot 1.8s infinite .6s}
+.cd-ping-3{animation:cdPingDot 1.8s infinite 1.2s}
+
+.cd-telemetry{
+  position:relative;
+  flex:1;
+  min-width:0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+.cd-badge-live{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.9px;
+  color:#86efac;
+  background:rgba(34,197,94,.14);
+  border:1px solid rgba(34,197,94,.4);
+  padding:2px 8px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.cd-badge-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--hud-green);
+  animation:pulseGlow 1.8s infinite;
+}
+.cd-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px 10px;
+  font-size:10.5px;
+  color:#cbd5e1;
+}
+.cd-metric-box{
+  background:rgba(12,28,46,.78);
+  border:1px solid rgba(56,189,248,.22);
+  border-radius:7px;
+  padding:5px 8px;
+}
+.cd-metric-box span{
+  display:block;
+  font-size:9px;
+  color:var(--muted);
+}
+.cd-metric-box strong{
+  color:var(--hud-cyan);
+  font-size:11px;
+}
 
 .orbit-detail{
   max-height:600px;overflow-y:auto;padding-right:8px;opacity:0;
@@ -1344,7 +1483,7 @@ li{margin:4px 0;color:#cbd5e1}
     <div id="orbitRing" class="orbit-ring"></div>
   </div>
   <div class="orbit-link" aria-hidden="true"></div>
-  <div class="orbit-intro">
+  <div class="orbit-intro" id="projectsIntro">
     <div class="od-tag">SELECT A PROJECT (01 – 03)</div>
     <h3>Key Infrastructure</h3>
     <div class="od-line"></div>
@@ -1673,6 +1812,83 @@ function openCertModal(idx) {
 function closeCertModal() {
   document.getElementById("certModal").classList.remove("open");
 }
+
+/* Reusable Cyber Defender Idle Animation Markup */
+function buildCyberDefenderHTML(tagLabel, titleText, descText, nodeCode) {
+  return `
+    <div class="od-tag">${tagLabel}</div>
+    <h3>${titleText}</h3>
+    <div class="od-line"></div>
+    <p>${descText}</p>
+    <div class="cd-defender-card" aria-label="Cyber Defender Active Defense Telemetry">
+      <div class="cd-visual">
+        <svg class="cd-svg" viewBox="0 0 154 112" role="img" aria-label="Cyber Defender Radar and Shield">
+          <!-- Outer Radar Circles -->
+          <circle cx="52" cy="56" r="44" fill="rgba(0,229,255,0.03)" stroke="rgba(0,229,255,0.28)" stroke-width="1" stroke-dasharray="4 3"/>
+          <circle cx="52" cy="56" r="30" fill="none" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
+          <line x1="52" y1="10" x2="52" y2="102" stroke="rgba(0,229,255,0.16)" stroke-width="1"/>
+          <line x1="6" y1="56" x2="98" y2="56" stroke="rgba(0,229,255,0.16)" stroke-width="1"/>
+
+          <!-- Rotating Radar Sweep Wedge -->
+          <g class="cd-radar-sweep">
+            <path d="M52 56 L52 12 A44 44 0 0 1 90 34 Z" fill="rgba(0,229,255,0.18)"/>
+            <line x1="52" y1="56" x2="52" y2="12" stroke="#00e5ff" stroke-width="1.6"/>
+          </g>
+
+          <!-- Radar Detected Threat Blips -->
+          <circle class="cd-ping-1" cx="34" cy="36" r="2.5" fill="#22c55e"/>
+          <circle class="cd-ping-2" cx="72" cy="70" r="2.5" fill="#00e5ff"/>
+          <circle class="cd-ping-3" cx="36" cy="74" r="2.5" fill="#38bdf8"/>
+
+          <!-- Central Cyber Defender Shield -->
+          <g class="cd-shield-pulse">
+            <path d="M52 33 L68 40 V55 C68 66 60 74 52 78 C44 74 36 66 36 55 V40 Z"
+                  fill="rgba(8,21,36,0.94)" stroke="#00e5ff" stroke-width="2"/>
+            <polyline points="46,55 50,60 59,49" fill="none" stroke="#22c55e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Firewall Barrier Line -->
+          <line x1="102" y1="18" x2="102" y2="94" stroke="#00e5ff" stroke-width="2" stroke-dasharray="4 3"/>
+
+          <!-- Deflected Malicious Packets -->
+          <g class="cd-pkt-1">
+            <circle cx="88" cy="36" r="4" fill="#ff4d6d"/>
+            <circle cx="88" cy="36" r="7.5" fill="none" stroke="rgba(255,77,109,0.45)" stroke-width="1"/>
+          </g>
+          <g class="cd-pkt-2">
+            <rect x="84" y="72" width="8" height="7" rx="1.5" fill="#f97316"/>
+          </g>
+
+          <text x="128" y="26" fill="#fda4af" font-size="7.5" font-family="ui-monospace,monospace" text-anchor="middle">THREATS</text>
+          <text x="128" y="36" fill="#ff4d6d" font-size="7.5" font-family="ui-monospace,monospace" text-anchor="middle">DEFLECTED</text>
+          <text x="128" y="88" fill="#86efac" font-size="7.5" font-family="ui-monospace,monospace" text-anchor="middle">IPS // ACTIVE</text>
+        </svg>
+      </div>
+
+      <div class="cd-telemetry">
+        <div class="cd-badge-live"><span class="cd-badge-dot"></span> CYBER DEFENDER // GUARDING</div>
+        <div class="cd-metrics">
+          <div class="cd-metric-box">
+            <span>PERIMETER NODE</span>
+            <strong>${nodeCode}</strong>
+          </div>
+          <div class="cd-metric-box">
+            <span>ZERO-TRUST</span>
+            <strong>ENFORCED</strong>
+          </div>
+          <div class="cd-metric-box">
+            <span>PACKET FILTER</span>
+            <strong>99.98% CLEAN</strong>
+          </div>
+          <div class="cd-metric-box">
+            <span>ACTION</span>
+            <strong>CLICK DIAL 01+</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
 </script>
 
 <!-- =====================================================================
@@ -1690,7 +1906,6 @@ function closeCertModal() {
         badgeBg: 'bg-cyan-500/10',
         badgeText: 'text-cyan-300',
         badgeBorder: 'border-cyan-500/30',
-        badgeHover: 'hover:bg-cyan-500/25 hover:border-cyan-400 hover:text-white',
         iconBg: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-400',
         ledColor: 'bg-cyan-400',
         headerGradient: 'from-cyan-400 to-blue-400'
@@ -1720,7 +1935,6 @@ function closeCertModal() {
         badgeBg: 'bg-emerald-500/10',
         badgeText: 'text-emerald-300',
         badgeBorder: 'border-emerald-500/30',
-        badgeHover: 'hover:bg-emerald-500/25 hover:border-emerald-400 hover:text-white',
         iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400',
         ledColor: 'bg-emerald-400',
         headerGradient: 'from-emerald-400 to-teal-300'
@@ -1753,7 +1967,6 @@ function closeCertModal() {
         badgeBg: 'bg-purple-500/10',
         badgeText: 'text-purple-300',
         badgeBorder: 'border-purple-500/30',
-        badgeHover: 'hover:bg-purple-500/25 hover:border-purple-400 hover:text-white',
         iconBg: 'bg-purple-500/15 border-purple-500/30 text-purple-400',
         ledColor: 'bg-purple-400',
         headerGradient: 'from-purple-400 to-indigo-400'
@@ -1777,7 +1990,6 @@ function closeCertModal() {
         badgeBg: 'bg-amber-500/10',
         badgeText: 'text-amber-300',
         badgeBorder: 'border-amber-500/30',
-        badgeHover: 'hover:bg-amber-500/25 hover:border-amber-400 hover:text-white',
         iconBg: 'bg-amber-500/15 border-amber-500/30 text-amber-400',
         ledColor: 'bg-amber-400',
         headerGradient: 'from-amber-400 to-orange-400'
@@ -1892,9 +2104,20 @@ function closeCertModal() {
   var ring = document.getElementById('orbitRing');
   var rings = document.getElementById('orbitRings');
   var outlineSpin = rings ? rings.querySelector('.orbit-outline-spin') : null;
+  var introBox = document.getElementById('projectsIntro');
   var detail = document.getElementById('orbitDetail');
   var printBox = document.getElementById('orbitPrint');
   if (!stage || !ring || !detail) return;
+
+  // Inject Cyber Defender animation into idle panel
+  if (introBox) {
+    introBox.innerHTML = buildCyberDefenderHTML(
+      'SELECT A PROJECT (01 – 03)',
+      'Key Infrastructure',
+      'Tap PROJECT 01, 02 or 03 on the left wheel. Cyber Defender will clear this panel and open the project blueprint.',
+      'INFRA-SEC-01'
+    );
+  }
 
   var mq = window.matchMedia('(max-width:1000px)');
   var N = PROJECTS.length;
@@ -1969,14 +2192,13 @@ function closeCertModal() {
       b.setAttribute('aria-expanded', k === i ? 'true' : 'false');
     });
     detail.classList.remove('open');
-    stage.classList.remove('is-open');
+    stage.classList.add('is-open'); // Immediately hides Cyber Defender animation for this slide
     layout();
-    var delay = mq.matches ? 0 : (reopen ? 500 : 750);
+    var delay = mq.matches ? 0 : (reopen ? 420 : 620);
     setTimeout(function () {
       if (t !== token) return;
       fill(i);
       detail.classList.add('open');
-      stage.classList.add('is-open');
     }, delay);
   }
 
@@ -1985,7 +2207,7 @@ function closeCertModal() {
     token++;
     items.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-expanded', 'false'); });
     detail.classList.remove('open');
-    stage.classList.remove('is-open');
+    stage.classList.remove('is-open'); // Restores Cyber Defender animation when closed
     layout();
   }
 
@@ -2010,7 +2232,7 @@ function closeCertModal() {
 </script>
 
 <!-- =====================================================================
-     ALL OTHER SECTIONS — ALTERNATING LEFT & RIGHT WHEELS + CONTINUOUS OUTLINE
+     ALL OTHER SECTIONS — ALTERNATING LEFT & RIGHT WHEELS + CYBER DEFENDER
      ===================================================================== -->
 <script>
 (function(){
@@ -2020,36 +2242,41 @@ function closeCertModal() {
       heading: 'Core Components',
       selector: '.rack-card',
       prefix: 'CORE',
+      nodeCode: 'CORE-FW-01',
       side: 'left',
-      intro: 'Select module 01 to 04 on the left wheel. Each domain rotates to the pointer starting from 1.'
+      intro: 'Select module 01 to 04 on the left wheel. Cyber Defender will hide here and display that domain’s stack.'
     },
     {
       heading: 'Experience',
       selector: '.item',
       prefix: 'EXP',
+      nodeCode: 'OPS-MGR-02',
       side: 'right',
-      intro: 'Select milestone 01 to 04 on the right wheel to inspect roles and responsibilities.'
+      intro: 'Select milestone 01 to 04 on the right wheel to inspect roles, leadership, and infrastructure duties.'
     },
     {
       heading: 'Technical Skills',
       selector: '.skill-flip-card',
       prefix: 'SKILL',
+      nodeCode: 'NGFW-LAB-04',
       side: 'right',
-      intro: 'Select skill 01 to 06 on the right wheel to inspect technical architecture and deployment notes.'
+      intro: 'Select skill 01 to 06 on the right wheel to inspect firewall, switching, and Active Directory specs.'
     },
     {
       heading: 'Certifications',
       selector: '.cert-badge',
       prefix: 'CERT',
+      nodeCode: 'VERIFIED-05',
       side: 'left',
-      intro: 'Select certification 01 to 08 on the left wheel to view credential details.'
+      intro: 'Select certification 01 to 08 on the left wheel to inspect credentials and Google Drive links.'
     },
     {
       heading: 'Education',
       selector: '.education-row',
       prefix: 'EDU',
+      nodeCode: 'ACAD-DB-06',
       side: 'right',
-      intro: 'Select education 01 or 02 on the right wheel to view institution and timeline.'
+      intro: 'Select education 01 or 02 on the right wheel to view university qualification details.'
     }
   ];
 
@@ -2072,6 +2299,12 @@ function closeCertModal() {
     stage.setAttribute('data-wheel-for', config.heading.toLowerCase().replace(/\s+/g, '-'));
 
     var maxPad = records.length < 10 ? '0' + records.length : '' + records.length;
+    var defenderMarkup = buildCyberDefenderHTML(
+      'SELECT ' + config.prefix + ' (01 – ' + maxPad + ')',
+      config.heading,
+      config.intro,
+      config.nodeCode
+    );
 
     stage.innerHTML =
       '<div class="orbit-center">' +
@@ -2089,12 +2322,7 @@ function closeCertModal() {
         '<div class="orbit-ring"></div>' +
       '</div>' +
       '<div class="orbit-link" aria-hidden="true"></div>' +
-      '<div class="orbit-intro">' +
-        '<div class="od-tag">SELECT ' + config.prefix + ' (01 – ' + maxPad + ')</div>' +
-        '<h3>' + config.heading + '</h3>' +
-        '<div class="od-line"></div>' +
-        '<p>' + config.intro + '</p>' +
-      '</div>' +
+      '<div class="orbit-intro">' + defenderMarkup + '</div>' +
       '<div class="orbit-detail" role="region" aria-live="polite" aria-label="' + config.heading + ' details"></div>';
 
     section.insertBefore(stage, source === section ? records[0].element : source);
@@ -2190,14 +2418,13 @@ function closeCertModal() {
         b.setAttribute('aria-expanded', k === i ? 'true' : 'false');
       });
       detail.classList.remove('open');
-      stage.classList.remove('is-open');
+      stage.classList.add('is-open'); // Hides Cyber Defender animation only for this active slide
       layout();
       setTimeout(function () {
         if (t !== token) return;
         fill(i);
         detail.classList.add('open');
-        stage.classList.add('is-open');
-      }, mq.matches ? 0 : (reopen ? 500 : 750));
+      }, mq.matches ? 0 : (reopen ? 420 : 620));
     }
 
     function close() {
@@ -2205,7 +2432,7 @@ function closeCertModal() {
       token++;
       buttons.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-expanded', 'false'); });
       detail.classList.remove('open');
-      stage.classList.remove('is-open');
+      stage.classList.remove('is-open'); // Shows Cyber Defender animation again when closed
       layout();
     }
 
