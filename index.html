@@ -1109,6 +1109,88 @@ li{margin:4px 0;color:#cbd5e1}
   .skill-back p,li,.skill-front p{color:#334155!important}
   .project,.skill-flip-card,.item,.jarvis-signoff{break-inside:avoid}
 }
+
+/* =====================================================================
+   KEY INFRASTRUCTURE — half-donut dial + content panel
+   ===================================================================== */
+.orbit-stage{position:relative;perspective:1500px;perspective-origin:22% 50%;height:640px;overflow:hidden;border-radius:14px;border:1px solid var(--line);background-color:#040812;background-image:linear-gradient(to right,rgba(56,189,248,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(56,189,248,.04) 1px,transparent 1px);background-size:44px 44px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.orbit-center{position:absolute;left:0;top:50%;width:0;height:0;transform:rotateY(22deg);transform-origin:0 50%}
+.orbit-rings{position:absolute;left:0;top:0;width:0;height:0;z-index:0;transition:transform 1.2s cubic-bezier(.5,1.2,.4,1)}
+.orbit-stage.in .orbit-rings{animation:orbitIntro 1.8s cubic-bezier(.22,1,.36,1)}
+@keyframes orbitIntro{from{transform:rotate(-150deg)}}
+.orbit-disc{position:absolute;border-radius:50%;pointer-events:none}
+.orbit-band{width:540px;height:540px;left:-270px;top:-270px;background:radial-gradient(circle closest-side,rgba(0,229,255,.05) 40%,rgba(0,229,255,.12) 62%,rgba(2,132,199,.28) 100%);-webkit-mask:radial-gradient(circle closest-side,transparent 119px,#000 120px);mask:radial-gradient(circle closest-side,transparent 119px,#000 120px)}
+.orbit-edge-out{width:540px;height:540px;left:-270px;top:-270px;border:2px solid rgba(0,229,255,.6);box-shadow:0 0 36px rgba(0,229,255,.25)}
+.orbit-edge-in{width:240px;height:240px;left:-120px;top:-120px;border:1.5px solid rgba(0,229,255,.55);box-shadow:inset 0 0 28px rgba(0,229,255,.18),0 0 18px rgba(0,229,255,.2)}
+.orbit-disc-ticks{width:610px;height:610px;left:-305px;top:-305px;background:repeating-conic-gradient(rgba(0,229,255,.55) 0 .5deg,transparent .5deg 5deg);-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 9px),#000 calc(100% - 9px));mask:radial-gradient(circle closest-side,transparent calc(100% - 9px),#000 calc(100% - 9px))}
+.orbit-disc-inner{width:190px;height:190px;left:-95px;top:-95px;border:1px dashed rgba(125,211,252,.4);animation:reactorRingCCW 34s linear infinite}
+.orbit-spoke{position:absolute;left:0;top:-.5px;width:150px;height:1px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(0,229,255,.6),rgba(0,229,255,.15));pointer-events:none}
+.orbit-wedge{width:540px;height:540px;left:-270px;top:-270px;background:conic-gradient(from 70deg,rgba(34,197,94,.34) 0 40deg,transparent 40deg 360deg);-webkit-mask:radial-gradient(circle closest-side,transparent 119px,#000 120px);mask:radial-gradient(circle closest-side,transparent 119px,#000 120px);opacity:0;transition:opacity .5s ease .5s;z-index:1}
+.orbit-stage.is-open .orbit-wedge{opacity:1}
+.orbit-hub{position:absolute;left:-62px;top:-62px;width:124px;height:124px;border-radius:50%;background:radial-gradient(circle,#0d2138,#050e19);border:1.5px solid rgba(0,229,255,.6);box-shadow:0 0 24px rgba(0,229,255,.35);z-index:1;animation:cyanPulse 2.8s infinite}
+.orbit-hub span{position:absolute;left:70px;top:50%;transform:translateY(-50%);font:700 10px/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1px;color:var(--hud-cyan)}
+.orbit-ring{position:absolute;left:0;top:0;width:0;height:0;z-index:2}
+
+.orbit-item{position:absolute;left:0;top:0;width:146px;height:54px;margin:-27px 0 0 -73px;padding:0 8px 0 6px;border-radius:27px;border:1.5px solid rgba(0,229,255,.5);background:rgba(6,16,30,.9);color:#fff;display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer;opacity:0;box-shadow:0 0 14px rgba(0,229,255,.2);transition:transform 1.2s cubic-bezier(.5,1.2,.4,1),opacity .7s ease,border-color .25s,box-shadow .25s,background .25s}
+.orbit-item:hover,.orbit-item:focus-visible{border-color:var(--hud-cyan);box-shadow:0 0 0 4px rgba(0,229,255,.12),0 0 24px rgba(0,229,255,.5);outline:none}
+.orbit-item.active{border-color:var(--hud-green);background:rgba(8,32,30,.92);box-shadow:0 0 0 4px rgba(34,197,94,.14),0 0 26px rgba(34,197,94,.5)}
+.orbit-item.active .orbit-txt b{color:#86efac}
+.orbit-chip{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,229,255,.5);background:radial-gradient(circle at 30% 25%,#14355a,#07121f);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.orbit-chip small{display:none}
+.orbit-chip img{max-width:30px;max-height:26px;object-fit:contain}
+.orbit-chip svg{width:22px;height:22px}
+.lg-serif{font:800 7.5px Georgia,'Times New Roman',serif;letter-spacing:.4px}
+.lg-big{font:800 16px 'Segoe UI',Arial,sans-serif;letter-spacing:-1px;line-height:1}
+.lg-big i{font-style:normal;color:var(--hud-cyan)}
+.orbit-txt{display:flex;flex-direction:column;min-width:0}
+.orbit-txt b{font:700 9.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.9px;color:var(--hud-cyan);white-space:nowrap}
+.orbit-txt em{font:normal 600 10px 'Segoe UI',Roboto,Arial,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.orbit-link{position:absolute;top:50%;left:248px;height:2px;width:0;margin-top:-1px;background:linear-gradient(90deg,var(--hud-green),var(--hud-cyan));box-shadow:0 0 10px var(--hud-cyan);transition:width .45s ease .2s;z-index:2}
+.orbit-stage.is-open .orbit-link{width:56px}
+
+.orbit-intro,.orbit-detail{position:absolute;top:50%;left:315px;right:30px;transform:translateY(-50%)}
+.orbit-intro{transition:opacity .4s ease;pointer-events:none}
+.orbit-stage.is-open .orbit-intro{opacity:0}
+.orbit-detail{max-height:600px;overflow-y:auto;padding-right:8px;opacity:0;transform:translateY(-50%) translateX(28px);pointer-events:none;transition:opacity .5s ease,transform .65s cubic-bezier(.22,1,.36,1);scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.4) transparent}
+.orbit-detail.open{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.od-tag{font:700 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1.2px;color:var(--hud-green);margin-bottom:8px}
+.orbit-intro h3,.orbit-detail h3{margin:0;padding-right:34px;font-size:22px;line-height:1.3;color:var(--ink-strong)}
+.orbit-detail h4{margin:22px 0 0;font-size:17px;color:var(--ink-strong)}
+.od-line{width:72px;height:2px;margin:10px 0 14px;background:linear-gradient(90deg,var(--hud-cyan),transparent)}
+.orbit-intro p{margin:0;font-size:13px;line-height:1.65;color:#cbd5e1}
+.orbit-detail .tech{display:block;margin:0;font-size:12.5px;line-height:1.6}
+.orbit-detail ul{margin:0;padding-left:18px}
+.orbit-detail li{font-size:13px;line-height:1.55;margin:6px 0}
+.od-close{position:absolute;top:0;right:8px;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid rgba(0,229,255,.5);background:rgba(0,229,255,.1);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.od-close:hover{background:rgba(0,229,255,.28)}
+.orbit-detail>*:not(.od-close){animation:odUp .75s cubic-bezier(.22,1,.36,1) both}
+.orbit-detail>:nth-child(2){animation-delay:.05s}
+.orbit-detail>:nth-child(3){animation-delay:.12s}
+.orbit-detail>:nth-child(4){animation-delay:.2s}
+.orbit-detail>:nth-child(5){animation-delay:.28s}
+.orbit-detail>:nth-child(6){animation-delay:.36s}
+.orbit-detail>:nth-child(7){animation-delay:.44s}
+.orbit-detail>:nth-child(8){animation-delay:.52s}
+.orbit-detail>.od-line{transform-origin:0 50%;animation:lineGrow .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes odUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes lineGrow{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.orbit-print{display:none}
+
+@media(max-width:1000px){
+  .orbit-stage{perspective:none;height:auto;overflow:visible;background:none;border:none;box-shadow:none;display:flex;flex-direction:column;gap:16px}
+  .orbit-center{position:static;width:auto;height:auto;transform:none}
+  .orbit-rings,.orbit-disc,.orbit-hub,.orbit-link,.orbit-intro{display:none}
+  .orbit-ring{position:static;width:auto;height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .orbit-item{position:static;margin:0;transform:none!important;opacity:1!important}
+  .orbit-detail{position:static;max-height:none;overflow:visible;transform:none;opacity:1;display:none;padding:18px;border-radius:18px;border:1px solid rgba(0,229,255,.45);background:var(--hud-card);pointer-events:auto}
+  .orbit-detail.open{display:block;transform:none}
+  .od-close{top:12px;right:12px}
+}
+@media print{
+  .orbit-stage{display:none!important}
+  .orbit-print{display:block!important}
+}
 </style>
 </head>
 <body>
@@ -1288,6 +1370,11 @@ li{margin:4px 0;color:#cbd5e1}
           </svg>
         </div>
         <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Active Module Telemetry</div>
+          <div id="inspectorTitle" class="text-sm sm:text-base font-semibold text-white">
+            Click any skill badge above to transmit a test packet &amp; copy module tag
+          </div>
+        </div>
       </div>
       <div class="flex items-center gap-3 self-end sm:self-center">
         <span id="inspectorBadge" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 font-mono text-xs text-emerald-400">
@@ -1345,29 +1432,31 @@ li{margin:4px 0;color:#cbd5e1}
 </div>
 </section>
 
-<section class="section">
+<section class="section" id="projectsSection">
 <h2 class="section-title"><span>Key Infrastructure Projects</span></h2>
-<div class="project">
-<div class="project-head">
-  <h3>Full-Stack Cisco Meraki Core/Distribution Migration &amp; Wireless Deployment — L’Oréal (Hyderabad)</h3>
-  <div class="brand-logo-badge loreal-badge" aria-label="L'Oreal Hyderabad Client Badge">
-    <span class="brand-logo-wordmark">L’ORÉAL</span>
-    <span class="brand-logo-sub">HYD // ENTERPRISE</span>
+<div id="orbitStage" class="orbit-stage">
+  <div class="orbit-center">
+    <div id="orbitRings" class="orbit-rings" aria-hidden="true">
+      <div class="orbit-disc orbit-disc-ticks"></div>
+      <div class="orbit-disc orbit-band"></div>
+    </div>
+    <div class="orbit-disc orbit-edge-out" aria-hidden="true"></div>
+    <div class="orbit-disc orbit-edge-in" aria-hidden="true"></div>
+    <div class="orbit-disc orbit-disc-inner" aria-hidden="true"></div>
+    <div class="orbit-disc orbit-wedge" aria-hidden="true"></div>
+    <div class="orbit-hub" aria-hidden="true"><span>KEY<br>INFRA</span></div>
+    <div id="orbitRing" class="orbit-ring"></div>
   </div>
+  <div class="orbit-link" aria-hidden="true"></div>
+  <div class="orbit-intro">
+    <div class="od-tag">SELECT A PROJECT</div>
+    <h3>Key Infrastructure</h3>
+    <div class="od-line"></div>
+    <p>Tap PROJECT 01, 02 or 03 on the dial. It rotates to the pointer and the full project details open here.</p>
+  </div>
+  <div id="orbitDetail" class="orbit-detail" role="region" aria-live="polite" aria-label="Project details"></div>
 </div>
-<p class="tech"><strong>Technologies:</strong> Cisco Meraki MS Switches (Core, Distribution &amp; Access), Switch Stacking, Cisco Meraki MR Access Points, Meraki Cloud Dashboard, Multi-SSID &amp; VLAN Segmentation</p>
-<ul><li>Executed end-to-end Core and Distribution switch migration on a full-stack Cisco Meraki enterprise network across facility sites with minimal downtime.</li><li>Configured switch stacking across Meraki Core, Distribution, and newly deployed Access switches for high availability, centralized cloud management, and redundant uplink resiliency.</li><li>Managed hardware unmounting, inter-site shifting, structured rack mounting, and patch cutover verification via the Meraki Cloud Dashboard.</li><li>Deployed and configured 7 Cisco Meraki Access Points with multiple VLAN-mapped SSIDs, verifying telemetry, trunking, and client connectivity post-migration.</li></ul>
-</div>
-<div class="project">
-<h3>Enterprise Network, Security &amp; Unified Communications Infrastructure — Platinum ONE Group, CBD Belapur</h3>
-<p class="tech"><strong>Technologies:</strong> Sophos XGS Firewall, Cisco Catalyst Switches (Core, Distribution &amp; Access), Router-on-a-Stick (RoS), Active Directory, HPE Aruba APs, Multi-VLAN/SSID, Captive Portal, IP-PBX (IVR)</p>
-<ul><li>Architected and deployed enterprise network infrastructure across server and hub rooms following a three-tier Cisco switching model (Core, Distribution, Access).</li><li>Configured Router-on-a-Stick (RoS) and multi-VLAN segmentation to isolate corporate departments, guest traffic, voice (VoIP), and management networks.</li><li>Configured Sophos Firewall with granular security policies, user-based access rules, web/application filtering, and a Captive Portal integrated with Microsoft Active Directory.</li><li>Deployed 7 HPE Aruba Access Points with VLAN-mapped SSIDs for seamless roaming and configured enterprise IP-PBX telephony with custom IVR call routing.</li></ul>
-</div>
-<div class="project">
-<h3>Cottage Network &amp; Wi-Fi 7 Infrastructure — Mahabaleshwar</h3>
-<p class="tech"><strong>Technologies:</strong> Fortinet FortiGate Firewall, Dual-ISP Failover/SD-WAN, TP-Link Omada (Fiber Core &amp; Access Switches), Fiber Backbone, Wi-Fi 7 Indoor &amp; Outdoor APs, Multi-VLAN Segmentation</p>
-<ul><li>Designed and deployed wired and wireless network infrastructure using a Fortinet FortiGate firewall with dual-ISP connectivity for automatic failover, load balancing, and perimeter security.</li><li>Built a fiber core and access switching architecture using TP-Link Omada switches with multi-VLAN segmentation (guest Wi-Fi, management, staff/operations, and IoT/CCTV).</li><li>Deployed indoor and outdoor Wi-Fi 7 access points to provide high-throughput wireless coverage across cottage rooms and open outdoor zones.</li></ul>
-</div>
+<div id="orbitPrint" class="orbit-print"></div>
 </section>
 
 <section class="section">
@@ -2305,6 +2394,182 @@ function closeCertModal() {
 
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', start);
+})();
+</script>
+
+<!-- =====================================================================
+     KEY INFRASTRUCTURE — half-donut dial script
+     ===================================================================== -->
+<script>
+(function () {
+  var R = 195;            // mid-radius of the band (px)
+  var GAP = 40;           // degrees between projects on the dial
+  var INTRO_OFFSET = 115; // items start below the arc and rotate in
+
+  // To use a real client logo image, add:  logoImg: 'path/to/logo.png'
+  var PROJECTS = [
+    {
+      short: 'L’Oréal', place: 'Hyderabad',
+      logoHtml: '<span class="lg-serif">L’ORÉAL</span><small>HYD</small>',
+      title: 'Full-Stack Cisco Meraki Core/Distribution Migration &amp; Wireless Deployment — L’Oréal (Hyderabad)',
+      tech: 'Cisco Meraki MS Switches (Core, Distribution &amp; Access), Switch Stacking, Cisco Meraki MR Access Points, Meraki Cloud Dashboard, Multi-SSID &amp; VLAN Segmentation',
+      bullets: [
+        'Executed end-to-end Core and Distribution switch migration on a full-stack Cisco Meraki enterprise network across facility sites with minimal downtime.',
+        'Configured switch stacking across Meraki Core, Distribution, and newly deployed Access switches for high availability, centralized cloud management, and redundant uplink resiliency.',
+        'Managed hardware unmounting, inter-site shifting, structured rack mounting, and patch cutover verification via the Meraki Cloud Dashboard.',
+        'Deployed and configured 7 Cisco Meraki Access Points with multiple VLAN-mapped SSIDs, verifying telemetry, trunking, and client connectivity post-migration.'
+      ]
+    },
+    {
+      short: 'Platinum ONE Group', place: 'CBD Belapur',
+      logoHtml: '<span class="lg-big">P<i>1</i></span><small>PLATINUM</small>',
+      title: 'Enterprise Network, Security &amp; Unified Communications Infrastructure — Platinum ONE Group, CBD Belapur',
+      tech: 'Sophos XGS Firewall, Cisco Catalyst Switches (Core, Distribution &amp; Access), Router-on-a-Stick (RoS), Active Directory, HPE Aruba APs, Multi-VLAN/SSID, Captive Portal, IP-PBX (IVR)',
+      bullets: [
+        'Architected and deployed enterprise network infrastructure across server and hub rooms following a three-tier Cisco switching model (Core, Distribution, Access).',
+        'Configured Router-on-a-Stick (RoS) and multi-VLAN segmentation to isolate corporate departments, guest traffic, voice (VoIP), and management networks.',
+        'Configured Sophos Firewall with granular security policies, user-based access rules, web/application filtering, and a Captive Portal integrated with Microsoft Active Directory.',
+        'Deployed 7 HPE Aruba Access Points with VLAN-mapped SSIDs for seamless roaming and configured enterprise IP-PBX telephony with custom IVR call routing.'
+      ]
+    },
+    {
+      short: 'Cottage Wi-Fi 7', place: 'Mahabaleshwar',
+      logoHtml: '<svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/><path d="M9.5 15.5a3.5 3.5 0 015 0M8 13.2a6 6 0 018 0"/></svg><small>COTTAGE</small>',
+      title: 'Cottage Network &amp; Wi-Fi 7 Infrastructure — Mahabaleshwar',
+      tech: 'Fortinet FortiGate Firewall, Dual-ISP Failover/SD-WAN, TP-Link Omada (Fiber Core &amp; Access Switches), Fiber Backbone, Wi-Fi 7 Indoor &amp; Outdoor APs, Multi-VLAN Segmentation',
+      bullets: [
+        'Designed and deployed wired and wireless network infrastructure using a Fortinet FortiGate firewall with dual-ISP connectivity for automatic failover, load balancing, and perimeter security.',
+        'Built a fiber core and access switching architecture using TP-Link Omada switches with multi-VLAN segmentation (guest Wi-Fi, management, staff/operations, and IoT/CCTV).',
+        'Deployed indoor and outdoor Wi-Fi 7 access points to provide high-throughput wireless coverage across cottage rooms and open outdoor zones.'
+      ]
+    }
+  ];
+
+  var stage = document.getElementById('orbitStage');
+  var ring = document.getElementById('orbitRing');
+  var rings = document.getElementById('orbitRings');
+  var detail = document.getElementById('orbitDetail');
+  var printBox = document.getElementById('orbitPrint');
+  if (!stage || !ring || !detail) return;
+
+  var mq = window.matchMedia('(max-width:1000px)');
+  var N = PROJECTS.length;
+  var selected = null, introDone = false, token = 0;
+
+  function baseAng(i) { return (i - (N - 1) / 2) * GAP; }
+
+  // separators between segments (rotate together with the band)
+  for (var k = -2; k <= N + 2; k++) {
+    var sp = document.createElement('div');
+    sp.className = 'orbit-spoke';
+    sp.style.transform = 'rotate(' + (baseAng(0) - GAP / 2 + k * GAP) + 'deg) translateX(120px)';
+    rings.appendChild(sp);
+  }
+
+  var items = PROJECTS.map(function (p, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'orbit-item';
+    b.setAttribute('aria-label', p.short + ' — ' + p.place + ' project details');
+    b.setAttribute('aria-expanded', 'false');
+    var face = p.logoImg ? '<img src="' + p.logoImg + '" alt="' + p.short + ' logo">' : p.logoHtml;
+    b.innerHTML = '<span class="orbit-chip">' + face + '</span>' +
+      '<span class="orbit-txt"><b>PROJECT 0' + (i + 1) + '</b><em>' + p.short + '</em></span>';
+    b.addEventListener('click', function () { select(i); });
+    ring.appendChild(b);
+    return b;
+  });
+
+  // Printable list (the dial is hidden in print so the PDF keeps all project details)
+  printBox.innerHTML = PROJECTS.map(function (p) {
+    return '<div class="project"><div class="project-head"><h3>' + p.title + '</h3></div>' +
+      '<p class="tech"><strong>Technologies:</strong> ' + p.tech + '</p><ul>' +
+      p.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>';
+  }).join('');
+
+  function layout() {
+    var rot = selected === null ? 0 : -baseAng(selected);
+    rings.style.transform = 'rotate(' + rot + 'deg)';
+    items.forEach(function (b, i) {
+      if (mq.matches) { b.style.transform = ''; b.style.opacity = ''; b.style.transitionDelay = ''; return; }
+      var ang = baseAng(i) + rot + (introDone ? 0 : INTRO_OFFSET);
+      b.style.transitionDelay = introDone ? '0ms' : (i * 160) + 'ms';
+      b.style.transform = 'rotate(' + ang + 'deg) translateX(' + R + 'px)';
+      b.style.opacity = introDone ? '1' : '0';
+    });
+  }
+
+  function fill(i) {
+    var p = PROJECTS[i];
+    detail.scrollTop = 0;
+    detail.innerHTML =
+      '<button type="button" class="od-close" aria-label="Close details">&times;</button>' +
+      '<div class="od-tag">PROJECT 0' + (i + 1) + ' // ' + p.place.toUpperCase() + '</div>' +
+      '<h3>' + p.title + '</h3><div class="od-line"></div>' +
+      '<p class="tech"><strong>Technologies:</strong> ' + p.tech + '</p>' +
+      '<h4>Key Work</h4><div class="od-line"></div>' +
+      '<ul>' + p.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>';
+    detail.querySelector('.od-close').addEventListener('click', close);
+  }
+
+  function select(i) {
+    if (selected === i) { close(); return; }
+    var reopen = selected !== null;
+    selected = i;
+    var t = ++token;
+    items.forEach(function (b, k) {
+      b.classList.toggle('active', k === i);
+      b.setAttribute('aria-expanded', k === i ? 'true' : 'false');
+    });
+    detail.classList.remove('open');
+    stage.classList.remove('is-open');
+    layout();
+    var delay = mq.matches ? 0 : (reopen ? 500 : 750);
+    setTimeout(function () {
+      if (t !== token) return;
+      fill(i);
+      detail.classList.add('open');
+      stage.classList.add('is-open');
+      if (mq.matches && detail.scrollIntoView) detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, delay);
+  }
+
+  function close() {
+    selected = null;
+    token++;
+    items.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-expanded', 'false'); });
+    detail.classList.remove('open');
+    stage.classList.remove('is-open');
+    layout();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && selected !== null) { close(); return; }
+    if (!stage.contains(document.activeElement)) return;
+    var step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    var next = selected === null ? (step > 0 ? 0 : N - 1) : (selected + step + N) % N;
+    select(next);
+    items[next].focus();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', layout); else if (mq.addListener) mq.addListener(layout);
+
+  layout();
+  function runIntro() {
+    if (introDone) return;
+    introDone = true;
+    stage.classList.add('in');
+    layout();
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { runIntro(); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe(stage);
+  } else {
+    runIntro();
+  }
 })();
 </script>
 </body>
