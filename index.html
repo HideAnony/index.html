@@ -361,41 +361,6 @@ main{padding:34px 54px 48px}
 }
 .section-title span{white-space:nowrap}
 
-/* Core Components Table (legacy - kept for reference, no longer used) */
-.skills-table{
-  width:100%;
-  border-collapse:separate;
-  border-spacing:0;
-  background:var(--hud-card);
-  border:1px solid var(--line);
-  border-radius:12px;
-  overflow:hidden;
-  box-shadow:0 6px 20px rgba(0,0,0,.32);
-}
-.skills-table th,.skills-table td{
-  padding:13px 16px;
-  text-align:left;
-  vertical-align:top;
-  border-bottom:1px solid var(--line);
-  color:var(--ink);
-}
-.skills-table tr:last-child td{border-bottom:none}
-.skills-table th{
-  background:var(--hud-panel);
-  color:var(--hud-cyan);
-  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:.9px;
-}
-.skills-table td:first-child{
-  width:27%;
-  font-weight:700;
-  color:var(--hud-sky);
-  background:var(--hud-card-alt);
-  border-right:1px solid var(--line);
-}
-
 /* Experience Timeline & Current Job Animation */
 .item{
   position:relative;
@@ -511,41 +476,6 @@ li{margin:4px 0;color:#cbd5e1}
   margin-bottom:8px;
 }
 .project h3{font-size:16px;color:var(--ink-strong);margin:0;font-weight:700;flex:1}
-
-/* Right-Corner Client Logo Badge */
-.brand-logo-badge{
-  flex-shrink:0;
-  display:inline-flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:6px 12px;
-  border-radius:9px;
-  background:var(--hud-panel);
-  border:1px solid rgba(0,229,255,.46);
-  box-shadow:0 4px 14px rgba(0,0,0,.4);
-  transition:all .2s ease;
-  line-height:1.15;
-}
-.brand-logo-badge:hover{
-  border-color:var(--hud-cyan);
-  box-shadow:0 0 16px rgba(0,229,255,.32);
-  transform:translateY(-1px);
-}
-.brand-logo-wordmark{
-  font-family:'Georgia','Times New Roman',serif;
-  font-size:13px;
-  font-weight:800;
-  letter-spacing:1.6px;
-  color:var(--ink-strong);
-}
-.brand-logo-sub{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-  font-size:9px;
-  letter-spacing:.9px;
-  color:var(--hud-cyan);
-  margin-top:2px;
-}
 
 .tech{
   font-size:12.8px;
@@ -1059,67 +989,59 @@ li{margin:4px 0;color:#cbd5e1}
   animation:scanline 7s linear infinite;
 }
 
-@media(max-width:760px){
-  .core-stage{padding:12px}
-}
-@media print{
-  #networkCanvas,.noc-controls,#nodeInspectorBar,#radarOverlayControls,.card-scanline,#searchStatusBar,.noc-footer{display:none!important}
-  .core-stage{background:#fff!important;border-color:#cbd5e1!important;box-shadow:none!important;padding:0!important}
-  .rack-card{background:#fff!important;border-color:#cbd5e1!important;box-shadow:none!important;animation:none!important;opacity:1!important;break-inside:avoid}
-  .rack-card h2{background:none!important;-webkit-text-fill-color:#071928!important;color:#071928!important}
-  .rack-card span,.rack-card p{color:#334155!important}
-  .skill-pill{background:#fff!important;color:#0f172a!important;border-color:#cbd5e1!important;box-shadow:none!important}
-}
-
-@media(max-width:820px){
-  .hero-main-row{flex-direction:column;align-items:flex-start}
-  .fw-defense-box{width:100%;max-width:260px}
-}
-@media(max-width:760px){
-  .page{margin:0;border-radius:0;box-shadow:none;border:none}
-  .hero{padding:28px 22px}
-  .hero h1{font-size:28px}
-  main{padding:24px 20px 36px}
-  .skills-grid{grid-template-columns:1fr}
-  .item-head,.education-row,.project-head{flex-direction:column;align-items:flex-start;gap:8px}
-  .skills-table,.skills-table tbody,.skills-table tr,.skills-table td{display:block;width:100%}
-  .skills-table thead{display:none}
-  .skills-table tr{border:1px solid var(--line);margin-bottom:10px;border-radius:8px;overflow:hidden}
-  .skills-table td:first-child{width:100%;border-right:none}
-  .actions{right:12px;bottom:12px}
-}
-@media print{
-  @page{size:A4;margin:10mm}
-  body{background:#fff;color:#0f172a;font-size:9.8pt}
-  .page{max-width:none;margin:0;box-shadow:none;border:none;border-radius:0;background:#fff}
-  .hero{padding:20px 26px;background:#071928;color:#fff}
-  .hero::before,.hero-scanline,.hero-arc,.fw-defense-box,.live-tag,.flap-cue,.arc-reactor-wrap{display:none}
-  .hero h1{font-size:24pt;text-shadow:none}
-  main{padding:18px 26px;color:#0f172a}
-  .section{margin:18px 0}
-  .section-title{color:#071928}
-  .actions,.modal-backdrop,.cert-hint,.skill-hint{display:none!important}
-  .summary,.skills-table,.skills-table td,.skills-table th,.item,.project,.skill-front,.education-row,.cert-badge,.jarvis-signoff{
-    background:#fff!important;color:#0f172a!important;border-color:#cbd5e1!important;box-shadow:none!important;animation:none!important
-  }
-  .brand-logo-badge,.device-logo-chip{background:#071928!important;color:#fff!important;border:1px solid #071928!important;box-shadow:none!important}
-  .skill-flip-card:hover .skill-flip-inner{transform:none}
-  .skill-back{position:static;transform:none;background:#f8fafc!important;color:#0f172a!important;border:1px solid #cbd5e1!important;margin-top:6px;min-height:auto}
-  .skill-back-title{color:#0f172a!important}
-  .skill-back p,li,.skill-front p{color:#334155!important}
-  .project,.skill-flip-card,.item,.jarvis-signoff{break-inside:avoid}
-}
-
 /* =====================================================================
-   KEY INFRASTRUCTURE — half-donut dial + content panel
+   ROTATING DIALS — LEFT & RIGHT ALTERNATING ARCHITECTURE
    ===================================================================== */
-.orbit-stage{position:relative;perspective:1500px;perspective-origin:22% 50%;height:640px;overflow:hidden;border-radius:14px;border:1px solid var(--line);background-color:#040812;background-image:linear-gradient(to right,rgba(56,189,248,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(56,189,248,.04) 1px,transparent 1px);background-size:44px 44px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.orbit-center{position:absolute;left:0;top:50%;width:0;height:0;transform:rotateY(22deg);transform-origin:0 50%}
-.orbit-rings{position:absolute;left:0;top:0;width:0;height:0;z-index:0;transition:transform 1.2s cubic-bezier(.5,1.2,.4,1)}
+.orbit-stage{
+  position:relative;
+  perspective:1500px;
+  perspective-origin:22% 50%;
+  height:640px;
+  overflow:hidden;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background-color:#040812;
+  background-image:linear-gradient(to right,rgba(56,189,248,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(56,189,248,.04) 1px,transparent 1px);
+  background-size:44px 44px;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+}
+.orbit-stage.wheel-right{
+  perspective-origin:78% 50%;
+}
+
+/* Wheel on Left (Default) */
+.orbit-center{
+  position:absolute;
+  left:0;
+  top:50%;
+  width:0;
+  height:0;
+  transform:rotateY(22deg);
+  transform-origin:0 50%;
+}
+
+/* Wheel on Right */
+.orbit-stage.wheel-right .orbit-center{
+  left:auto;
+  right:0;
+  transform:rotateY(-22deg);
+  transform-origin:100% 50%;
+}
+
+.orbit-rings{
+  position:absolute;
+  left:0;
+  top:0;
+  width:0;
+  height:0;
+  z-index:0;
+  transition:transform 1.2s cubic-bezier(.5,1.2,.4,1);
+}
 .orbit-stage.in .orbit-rings{animation:orbitIntro 1.8s cubic-bezier(.22,1,.36,1)}
 @keyframes orbitIntro{from{transform:rotate(-150deg)}}
-.orbit-stage-extra.wheel-counter-clockwise.in .orbit-rings{animation-name:orbitIntroReverse}
+.orbit-stage.wheel-right.in .orbit-rings{animation-name:orbitIntroReverse}
 @keyframes orbitIntroReverse{from{transform:rotate(150deg)}}
+
 .orbit-disc{position:absolute;border-radius:50%;pointer-events:none}
 .orbit-band{width:540px;height:540px;left:-270px;top:-270px;background:radial-gradient(circle closest-side,rgba(0,229,255,.05) 40%,rgba(0,229,255,.12) 62%,rgba(2,132,199,.28) 100%);-webkit-mask:radial-gradient(circle closest-side,transparent 119px,#000 120px);mask:radial-gradient(circle closest-side,transparent 119px,#000 120px)}
 .orbit-edge-out{width:540px;height:540px;left:-270px;top:-270px;border:2px solid rgba(0,229,255,.6);box-shadow:0 0 36px rgba(0,229,255,.25)}
@@ -1127,38 +1049,98 @@ li{margin:4px 0;color:#cbd5e1}
 .orbit-disc-ticks{width:610px;height:610px;left:-305px;top:-305px;background:repeating-conic-gradient(rgba(0,229,255,.55) 0 .5deg,transparent .5deg 5deg);-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 9px),#000 calc(100% - 9px));mask:radial-gradient(circle closest-side,transparent calc(100% - 9px),#000 calc(100% - 9px))}
 .orbit-disc-inner{width:190px;height:190px;left:-95px;top:-95px;border:1px dashed rgba(125,211,252,.4);animation:reactorRingCCW 34s linear infinite}
 .orbit-spoke{position:absolute;left:0;top:-.5px;width:150px;height:1px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(0,229,255,.6),rgba(0,229,255,.15));pointer-events:none}
-.orbit-wedge{width:540px;height:540px;left:-270px;top:-270px;background:conic-gradient(from 70deg,rgba(34,197,94,.34) 0 40deg,transparent 40deg 360deg);-webkit-mask:radial-gradient(circle closest-side,transparent 119px,#000 120px);mask:radial-gradient(circle closest-side,transparent 119px,#000 120px);opacity:0;transition:opacity .5s ease .5s;z-index:1}
+
+/* Wedge highlight pointing toward content */
+.orbit-wedge{
+  width:540px;height:540px;left:-270px;top:-270px;
+  background:conic-gradient(from 70deg,rgba(34,197,94,.34) 0 40deg,transparent 40deg 360deg);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 119px,#000 120px);
+  mask:radial-gradient(circle closest-side,transparent 119px,#000 120px);
+  opacity:0;transition:opacity .5s ease .5s;z-index:1;
+}
+.orbit-stage.wheel-right .orbit-wedge{
+  background:conic-gradient(from 250deg,rgba(34,197,94,.34) 0 40deg,transparent 40deg 360deg);
+}
 .orbit-stage.is-open .orbit-wedge{opacity:1}
+
 .orbit-hub{position:absolute;left:-62px;top:-62px;width:124px;height:124px;border-radius:50%;background:radial-gradient(circle,#0d2138,#050e19);border:1.5px solid rgba(0,229,255,.6);box-shadow:0 0 24px rgba(0,229,255,.35);z-index:1;animation:cyanPulse 2.8s infinite}
 .orbit-hub span{position:absolute;left:70px;top:50%;transform:translateY(-50%);font:700 10px/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1px;color:var(--hud-cyan)}
+.orbit-stage.wheel-right .orbit-hub span{left:auto;right:70px;text-align:right}
+
 .orbit-ring{position:absolute;left:0;top:0;width:0;height:0;z-index:2}
 
-.orbit-item{position:absolute;left:0;top:0;width:146px;height:54px;margin:-27px 0 0 -73px;padding:0 8px 0 6px;border-radius:27px;border:1.5px solid rgba(0,229,255,.5);background:rgba(6,16,30,.9);color:#fff;display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer;opacity:0;box-shadow:0 0 14px rgba(0,229,255,.2);transition:transform 1.2s cubic-bezier(.5,1.2,.4,1),opacity .7s ease,border-color .25s,box-shadow .25s,background .25s}
+/* Dial Item Pills */
+.orbit-item{
+  position:absolute;left:0;top:0;width:154px;height:54px;margin:-27px 0 0 -77px;
+  padding:0 9px 0 6px;border-radius:27px;border:1.5px solid rgba(0,229,255,.5);
+  background:rgba(6,16,30,.92);color:#fff;display:flex;align-items:center;gap:8px;
+  text-align:left;cursor:pointer;opacity:0;box-shadow:0 0 14px rgba(0,229,255,.2);
+  transition:transform 1.2s cubic-bezier(.5,1.2,.4,1),opacity .7s ease,border-color .25s,box-shadow .25s,background .25s;
+}
+.orbit-stage.wheel-right .orbit-item{
+  flex-direction:row-reverse;
+  text-align:right;
+  padding:0 6px 0 9px;
+}
 .orbit-item:hover,.orbit-item:focus-visible{border-color:var(--hud-cyan);box-shadow:0 0 0 4px rgba(0,229,255,.12),0 0 24px rgba(0,229,255,.5);outline:none}
-.orbit-item.active{border-color:var(--hud-green);background:rgba(8,32,30,.92);box-shadow:0 0 0 4px rgba(34,197,94,.14),0 0 26px rgba(34,197,94,.5)}
+.orbit-item.active{border-color:var(--hud-green);background:rgba(8,32,30,.95);box-shadow:0 0 0 4px rgba(34,197,94,.14),0 0 26px rgba(34,197,94,.5)}
 .orbit-item.active .orbit-txt b{color:#86efac}
-.orbit-chip{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,229,255,.5);background:radial-gradient(circle at 30% 25%,#14355a,#07121f);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.orbit-chip small{display:none}
-.orbit-chip img{max-width:30px;max-height:26px;object-fit:contain}
-.orbit-chip svg{width:22px;height:22px}
-.lg-serif{font:800 7.5px Georgia,'Times New Roman',serif;letter-spacing:.4px}
-.lg-big{font:800 16px 'Segoe UI',Arial,sans-serif;letter-spacing:-1px;line-height:1}
-.lg-big i{font-style:normal;color:var(--hud-cyan)}
-.orbit-txt{display:flex;flex-direction:column;min-width:0}
-.orbit-txt b{font:700 9.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.9px;color:var(--hud-cyan);white-space:nowrap}
-.orbit-txt em{font:normal 600 10px 'Segoe UI',Roboto,Arial,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.orbit-link{position:absolute;top:50%;left:248px;height:2px;width:0;margin-top:-1px;background:linear-gradient(90deg,var(--hud-green),var(--hud-cyan));box-shadow:0 0 10px var(--hud-cyan);transition:width .45s ease .2s;z-index:2}
+.orbit-chip{
+  flex:0 0 40px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(0,229,255,.55);
+  background:radial-gradient(circle at 30% 25%,#14355a,#07121f);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  font:800 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--hud-cyan);
+}
+.orbit-item.active .orbit-chip{
+  border-color:var(--hud-green);
+  color:#86efac;
+  background:radial-gradient(circle at 30% 25%,#123d30,#061813);
+}
+.orbit-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.orbit-txt b{font:700 9.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.9px;color:var(--hud-cyan);white-space:nowrap}
+.orbit-txt em{font:normal 600 10.5px 'Segoe UI',Roboto,Arial,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Pointer Link Bar */
+.orbit-link{
+  position:absolute;top:50%;left:248px;height:2px;width:0;margin-top:-1px;
+  background:linear-gradient(90deg,var(--hud-green),var(--hud-cyan));
+  box-shadow:0 0 10px var(--hud-cyan);transition:width .45s ease .2s;z-index:2;
+}
+.orbit-stage.wheel-right .orbit-link{
+  left:auto;right:248px;
+  background:linear-gradient(270deg,var(--hud-green),var(--hud-cyan));
+}
 .orbit-stage.is-open .orbit-link{width:56px}
 
-.orbit-intro,.orbit-detail{position:absolute;top:50%;left:315px;right:30px;transform:translateY(-50%)}
+/* Content Panels (Right when Wheel is Left, Left when Wheel is Right) */
+.orbit-intro,.orbit-detail{
+  position:absolute;top:50%;left:315px;right:30px;transform:translateY(-50%);
+}
+.orbit-stage.wheel-right .orbit-intro,
+.orbit-stage.wheel-right .orbit-detail{
+  left:30px;right:315px;
+}
+
 .orbit-intro{transition:opacity .4s ease;pointer-events:none}
 .orbit-stage.is-open .orbit-intro{opacity:0}
-.orbit-detail{max-height:600px;overflow-y:auto;padding-right:8px;opacity:0;transform:translateY(-50%) translateX(28px);pointer-events:none;transition:opacity .5s ease,transform .65s cubic-bezier(.22,1,.36,1);scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.4) transparent}
+
+.orbit-detail{
+  max-height:600px;overflow-y:auto;padding-right:8px;opacity:0;
+  transform:translateY(-50%) translateX(28px);pointer-events:none;
+  transition:opacity .5s ease,transform .65s cubic-bezier(.22,1,.36,1);
+  scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.4) transparent;
+}
+.orbit-stage.wheel-right .orbit-detail{
+  transform:translateY(-50%) translateX(-28px);
+}
 .orbit-detail.open{opacity:1;transform:translateY(-50%);pointer-events:auto}
+
 .od-tag{font:700 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1.2px;color:var(--hud-green);margin-bottom:8px}
-.orbit-intro h3,.orbit-detail h3{margin:0;padding-right:34px;font-size:22px;line-height:1.3;color:var(--ink-strong)}
-.orbit-detail h4{margin:22px 0 0;font-size:17px;color:var(--ink-strong)}
+.orbit-intro h3,.orbit-detail h3{margin:0;padding-right:34px;font-size:21px;line-height:1.3;color:var(--ink-strong)}
+.orbit-detail h4{margin:18px 0 6px;font-size:15px;color:var(--hud-cyan)}
 .od-line{width:72px;height:2px;margin:10px 0 14px;background:linear-gradient(90deg,var(--hud-cyan),transparent)}
 .orbit-intro p{margin:0;font-size:13px;line-height:1.65;color:#cbd5e1}
 .orbit-detail .tech{display:block;margin:0;font-size:12.5px;line-height:1.6}
@@ -1172,39 +1154,14 @@ li{margin:4px 0;color:#cbd5e1}
 .orbit-detail>:nth-child(4){animation-delay:.2s}
 .orbit-detail>:nth-child(5){animation-delay:.28s}
 .orbit-detail>:nth-child(6){animation-delay:.36s}
-.orbit-detail>:nth-child(7){animation-delay:.44s}
-.orbit-detail>:nth-child(8){animation-delay:.52s}
 .orbit-detail>.od-line{transform-origin:0 50%;animation:lineGrow .8s cubic-bezier(.22,1,.36,1) both}
 @keyframes odUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes lineGrow{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
 .orbit-print{display:none}
 
-@media(max-width:1000px){
-  .orbit-stage{perspective:none;height:auto;overflow:visible;background:none;border:none;box-shadow:none;display:flex;flex-direction:column;gap:16px}
-  .orbit-center{position:static;width:auto;height:auto;transform:none}
-  .orbit-rings,.orbit-disc,.orbit-hub,.orbit-link,.orbit-intro{display:none}
-  .orbit-ring{position:static;width:auto;height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-  .orbit-item{position:static;margin:0;transform:none!important;opacity:1!important}
-  .orbit-detail{position:static;max-height:none;overflow:visible;transform:none;opacity:1;display:none;padding:18px;border-radius:18px;border:1px solid rgba(0,229,255,.45);background:var(--hud-card);pointer-events:auto}
-  .orbit-detail.open{display:block;transform:none}
-  .od-close{top:12px;right:12px}
-}
-@media print{
-  .orbit-stage{display:none!important}
-  .orbit-print{display:block!important}
-}
-
-/* =====================================================================
-   MATCHING ROTATING DIALS — Experience / Core / Skills / Certifications / Education
-   ===================================================================== */
 .orbit-stage-extra{margin-bottom:4px;height:640px}
-.orbit-stage-extra .orbit-intro h3{font-size:21px}
-.orbit-stage-extra .orbit-detail{left:315px}
 .orbit-stage-extra .wheel-detail-content{padding-bottom:8px}
-.orbit-stage-extra .wheel-detail-content h4{margin:18px 0 6px;color:var(--hud-cyan);font-size:14px}
 .orbit-stage-extra .wheel-detail-content p{margin:8px 0;color:#cbd5e1;font-size:13px;line-height:1.6}
-.orbit-stage-extra .wheel-detail-content ul{margin:8px 0;padding-left:19px}
-.orbit-stage-extra .wheel-detail-content li{font-size:13px;line-height:1.55;margin:5px 0}
 .orbit-stage-extra .wheel-detail-content .item,
 .orbit-stage-extra .wheel-detail-content .project,
 .orbit-stage-extra .wheel-detail-content .education-row{margin:0;padding:0;background:transparent;border:0;box-shadow:none}
@@ -1212,19 +1169,56 @@ li{margin:4px 0;color:#cbd5e1}
 .orbit-stage-extra .wheel-detail-content .skill-flip-card{min-height:0}
 .orbit-stage-extra .wheel-detail-content .skill-flip-inner{min-height:0;transform:none!important}
 .orbit-stage-extra .wheel-detail-content .skill-face{position:static;min-height:0;transform:none!important;backface-visibility:visible;padding:0;background:transparent;border:0;box-shadow:none}
-.orbit-stage-extra .wheel-detail-content .skill-back{display:none}
+.orbit-stage-extra .wheel-detail-content .skill-back{display:block;margin-top:12px;padding:12px;border-radius:10px;background:rgba(11,29,49,.75);border:1px solid rgba(0,229,255,.35)}
 .orbit-stage-extra .wheel-detail-content .skill-front{display:block}
 .wheel-source-hidden{display:none!important}
+
 @media(max-width:1000px){
-  .orbit-stage-extra{height:auto;margin-bottom:4px}
-  .orbit-stage-extra .orbit-detail{left:auto}
+  .orbit-stage,.orbit-stage-extra{perspective:none;height:auto;overflow:visible;background:none;border:none;box-shadow:none;display:flex;flex-direction:column;gap:16px}
+  .orbit-center{position:static;width:auto;height:auto;transform:none!important}
+  .orbit-rings,.orbit-disc,.orbit-hub,.orbit-link,.orbit-intro{display:none}
+  .orbit-ring{position:static;width:auto;height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .orbit-item{position:static;margin:0;transform:none!important;opacity:1!important;flex-direction:row!important;text-align:left!important}
+  .orbit-detail{position:static!important;max-height:none;overflow:visible;transform:none!important;opacity:1;display:none;padding:18px;border-radius:18px;border:1px solid rgba(0,229,255,.45);background:var(--hud-card);pointer-events:auto}
+  .orbit-detail.open{display:block;transform:none!important}
+  .od-close{top:12px;right:12px}
+}
+@media(max-width:820px){
+  .hero-main-row{flex-direction:column;align-items:flex-start}
+  .fw-defense-box{width:100%;max-width:260px}
+}
+@media(max-width:760px){
+  .page{margin:0;border-radius:0;box-shadow:none;border:none}
+  .hero{padding:28px 22px}
+  .hero h1{font-size:28px}
+  main{padding:24px 20px 36px}
+  .skills-grid{grid-template-columns:1fr}
+  .item-head,.education-row,.project-head{flex-direction:column;align-items:flex-start;gap:8px}
+  .actions{right:12px;bottom:12px}
 }
 @media print{
-  .orbit-stage-extra{display:none!important}
-  .wheel-source-hidden{display:block!important}
-  #coreStage.wheel-source-hidden{display:block!important}
+  @page{size:A4;margin:10mm}
+  body{background:#fff;color:#0f172a;font-size:9.8pt}
+  .page{max-width:none;margin:0;box-shadow:none;border:none;border-radius:0;background:#fff}
+  .hero{padding:20px 26px;background:#071928;color:#fff}
+  .hero::before,.hero-scanline,.hero-arc,.fw-defense-box,.live-tag,.flap-cue,.arc-reactor-wrap{display:none}
+  .hero h1{font-size:24pt;text-shadow:none}
+  main{padding:18px 26px;color:#0f172a}
+  .section{margin:18px 0}
+  .section-title{color:#071928}
+  .actions,.modal-backdrop,.cert-hint,.skill-hint{display:none!important}
+  .orbit-stage,.orbit-stage-extra{display:none!important}
+  .orbit-print,.wheel-source-hidden,#coreStage.wheel-source-hidden{display:block!important}
+  .summary,.item,.project,.skill-front,.education-row,.cert-badge,.jarvis-signoff{
+    background:#fff!important;color:#0f172a!important;border-color:#cbd5e1!important;box-shadow:none!important;animation:none!important
+  }
+  .device-logo-chip{background:#071928!important;color:#fff!important;border:1px solid #071928!important;box-shadow:none!important}
+  .skill-flip-card:hover .skill-flip-inner{transform:none}
+  .skill-back{position:static;transform:none;background:#f8fafc!important;color:#0f172a!important;border:1px solid #cbd5e1!important;margin-top:6px;min-height:auto}
+  .skill-back-title{color:#0f172a!important}
+  .skill-back p,li,.skill-front p{color:#334155!important}
+  .project,.skill-flip-card,.item,.jarvis-signoff{break-inside:avoid}
 }
-
 </style>
 </head>
 <body>
@@ -1288,161 +1282,22 @@ li{margin:4px 0;color:#cbd5e1}
 <p class="summary">Results-driven Network &amp; Security Engineer and Network Manager with hands-on experience in enterprise network architecture, multi-vendor firewall administration, multi-VLAN routing and switching, wireless deployments, and IT infrastructure operations. Proven track record configuring Fortinet FortiGate, Sophos XGS, Palo Alto, and Check Point firewalls alongside Cisco Meraki, Cisco Catalyst, TP-Link Omada, and HPE Aruba switching and wireless solutions. Skilled in Active Directory, VPNs, SD-WAN failover, and security monitoring.</p>
 
 <!-- =====================================================================
-     CORE COMPONENTS (ANIMATED NOC RACK CARDS)
+     1. CORE COMPONENTS (WHEEL ON LEFT SIDE)
      ===================================================================== -->
 <section class="section">
 <h2 class="section-title"><span>Core Components</span></h2>
 
 <div id="coreStage" class="core-stage cyber-grid">
-
-  <!-- Interactive Live Network Topology Canvas (contained inside this section) -->
   <canvas id="networkCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
   <div id="appWrapper" class="relative z-10 transition-all duration-500">
-
-    <!-- Top NOC Telemetry Status Bar -->
-    <div class="mb-5">
-      <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/75 backdrop-blur-md border border-slate-800/90 rounded-2xl px-4 sm:px-6 py-3 shadow-lg">
-        <div class="flex items-center gap-3">
-          <div class="relative flex h-3 w-3">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-          </div>
-          <span class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-emerald-400 uppercase">
-            NOC-CORE // SYSTEM ONLINE
-          </span>
-          <span class="hidden md:inline-block text-slate-600">|</span>
-          <span id="livePacketCounter" class="hidden md:inline-block font-mono text-xs text-slate-400">
-            PACKETS ROUTED: <strong class="text-cyan-400">14,820</strong> pkt/s
-          </span>
-        </div>
-
-        <div class="noc-controls flex flex-wrap items-center gap-2 sm:gap-3">
-          <button id="togglePacketSimBtn" type="button"
-            class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition-all cursor-pointer"
-            title="Toggle High-Speed Packet Burst Simulation">
-            <span id="simDot" class="w-2 h-2 rounded-full bg-cyan-400 led-blink-fast"></span>
-            <span id="simBtnLabel">PACKET STREAM: ACTIVE</span>
-          </button>
-
-          <button id="toggleRadarViewBtn" type="button"
-            class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-emerald-400/50 hover:text-emerald-300 transition-all cursor-pointer"
-            title="Inspect Live Background Network Topology">
-            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 3v3m0 12v3M3 12h3m12 0h3" />
-            </svg>
-            <span id="radarBtnLabel">TOPOLOGY VIEW</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Interactive Filter Tabs & Real-Time Search Bar -->
-    <div id="controlBar" class="noc-controls mb-6 space-y-4">
-      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 bg-slate-900/70 backdrop-blur-md border border-slate-800 rounded-2xl p-3 sm:p-4">
-
-        <div id="filterTabs" class="flex flex-wrap items-center gap-2">
-          <button type="button" data-filter="all"
-            class="filter-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm cursor-pointer">
-            All Domains <span class="ml-1 font-mono text-[11px] opacity-80">(4)</span>
-          </button>
-          <button type="button" data-filter="firewalls"
-            class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-cyan-500/40 hover:text-cyan-200 cursor-pointer">
-            Firewalls &amp; Security
-          </button>
-          <button type="button" data-filter="routing"
-            class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-emerald-500/40 hover:text-emerald-200 cursor-pointer">
-            Routing, Switching &amp; Wi-Fi
-          </button>
-          <button type="button" data-filter="systems"
-            class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-purple-500/40 hover:text-purple-200 cursor-pointer">
-            Systems, Identity &amp; Voice
-          </button>
-          <button type="button" data-filter="monitoring"
-            class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-800/70 text-slate-300 border border-slate-700/80 hover:border-amber-500/40 hover:text-amber-200 cursor-pointer">
-            Monitoring &amp; Tools
-          </button>
-        </div>
-
-        <div class="relative w-full lg:w-80">
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-            <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
-            </svg>
-          </div>
-          <input id="skillSearchInput" type="text"
-            placeholder="Filter skills (e.g., FortiGate, OSPF, SIEM)..."
-            class="w-full pl-10 pr-9 py-2 bg-slate-950/85 border border-slate-700/90 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 transition-all" />
-          <button id="clearSearchBtn" type="button"
-            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white cursor-pointer"
-            title="Clear search">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div id="searchStatusBar" class="hidden flex items-center justify-between px-4 py-2 rounded-xl bg-cyan-950/40 border border-cyan-500/30 text-xs font-mono text-cyan-300">
-        <span id="searchStatusText">Showing matching capabilities...</span>
-        <button id="resetAllBtn" type="button" class="underline hover:text-white cursor-pointer">Reset Filters</button>
-      </div>
-    </div>
-
-    <!-- Core Components 2x2 Hardware Rack Grid (injected by JS) -->
     <div id="domainsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 transition-opacity duration-500"></div>
-
-    <!-- Selected Node Inspector -->
-    <div id="nodeInspectorBar"
-      class="mt-6 bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
-        </div>
-        <div>
-          <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Active Module Telemetry</div>
-          <div id="inspectorTitle" class="text-sm sm:text-base font-semibold text-white">
-            Click any skill badge above to transmit a test packet &amp; copy module tag
-          </div>
-        </div>
-      </div>
-      <div class="flex items-center gap-3 self-end sm:self-center">
-        <span id="inspectorBadge" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 font-mono text-xs text-emerald-400">
-          READY // 46 MODULES
-        </span>
-      </div>
-    </div>
-
-    <!-- Legend Footer -->
-    <div class="noc-footer mt-6 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-500">
-      <div>ARCHITECTURE: ZERO-TRUST &amp; HIGH-AVAILABILITY INFRASTRUCTURE</div>
-      <div class="flex items-center gap-4">
-        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span> FIREWALL</span>
-        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> SWITCHING</span>
-        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-400"></span> IDENTITY</span>
-        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> SOC/NOC</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Exit Topology Overlay (visible only in Topology View) -->
-  <div id="radarOverlayControls" class="hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 flex items-center gap-4 bg-slate-950/90 backdrop-blur-xl border border-cyan-500/40 px-5 py-3 rounded-2xl shadow-2xl">
-    <div class="flex items-center gap-2.5">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-      <span class="font-mono text-xs sm:text-sm text-cyan-300 font-semibold">LIVE MESH TOPOLOGY</span>
-    </div>
-    <button id="exitRadarBtn" type="button"
-      class="px-4 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold transition-colors cursor-pointer">
-      RETURN TO CARDS
-    </button>
   </div>
 </div>
 </section>
 
+<!-- =====================================================================
+     2. EXPERIENCE (WHEEL ON RIGHT SIDE)
+     ===================================================================== -->
 <section class="section">
 <h2 class="section-title"><span>Experience</span></h2>
 <div class="item current-role">
@@ -1466,9 +1321,12 @@ li{margin:4px 0;color:#cbd5e1}
 </div>
 </section>
 
+<!-- =====================================================================
+     3. KEY INFRASTRUCTURE PROJECTS (WHEEL ON LEFT SIDE)
+     ===================================================================== -->
 <section class="section" id="projectsSection">
 <h2 class="section-title"><span>Key Infrastructure Projects</span></h2>
-<div id="orbitStage" class="orbit-stage">
+<div id="orbitStage" class="orbit-stage wheel-left">
   <div class="orbit-center">
     <div id="orbitRings" class="orbit-rings" aria-hidden="true">
       <div class="orbit-disc orbit-disc-ticks"></div>
@@ -1483,7 +1341,7 @@ li{margin:4px 0;color:#cbd5e1}
   </div>
   <div class="orbit-link" aria-hidden="true"></div>
   <div class="orbit-intro">
-    <div class="od-tag">SELECT A PROJECT</div>
+    <div class="od-tag">SELECT A PROJECT (01 – 03)</div>
     <h3>Key Infrastructure</h3>
     <div class="od-line"></div>
     <p>Tap PROJECT 01, 02 or 03 on the dial. It rotates to the pointer and the full project details open here.</p>
@@ -1493,9 +1351,11 @@ li{margin:4px 0;color:#cbd5e1}
 <div id="orbitPrint" class="orbit-print"></div>
 </section>
 
+<!-- =====================================================================
+     4. TECHNICAL SKILLS (WHEEL ON RIGHT SIDE)
+     ===================================================================== -->
 <section class="section">
 <h2 class="section-title"><span>Technical Skills</span></h2>
-<p class="skill-hint">Move your mouse pointer over any skill card to <strong>flap/swap</strong> and inspect detailed operational notes inside the Arc Reactor panel.</p>
 <div class="skills-grid">
   <div class="skill-flip-card">
     <div class="skill-flip-inner">
@@ -1513,7 +1373,6 @@ li{margin:4px 0;color:#cbd5e1}
           </div>
           <p>Configured L2/L3 switches, VLANs, trunk/access ports, STP, EtherChannel, port security, basic QoS, static/dynamic/default routing, ACLs, NAT, and PAT.</p>
         </div>
-        <div class="flap-cue">↻ Hover to swap flap</div>
       </div>
       <div class="skill-face skill-back">
         <div class="skill-back-head">
@@ -1541,7 +1400,6 @@ li{margin:4px 0;color:#cbd5e1}
           </div>
           <p>Standalone and HA (Active/Passive, Active/Active) deployments, OSPF/RIP routing, static/dynamic/destination NAT &amp; PAT, security policies, URL filtering, file blocking, and GlobalProtect VPN.</p>
         </div>
-        <div class="flap-cue">↻ Hover to swap flap</div>
       </div>
       <div class="skill-face skill-back">
         <div class="skill-back-head">
@@ -1569,7 +1427,6 @@ li{margin:4px 0;color:#cbd5e1}
           </div>
           <p>Standalone and distributed deployments, security policies, NAT, static/dynamic routing, Application Control, URL filtering, ClusterXL (A/A, A/S), site-to-site IPsec VPN, and log troubleshooting.</p>
         </div>
-        <div class="flap-cue">↻ Hover to swap flap</div>
       </div>
       <div class="skill-face skill-back">
         <div class="skill-back-head">
@@ -1597,7 +1454,6 @@ li{margin:4px 0;color:#cbd5e1}
           </div>
           <p>NGFW configuration, firewall policies, NAT, UTM profiles (AV, IPS, Web Filtering), IPsec and SSL VPN, LDAP/RADIUS authentication, monitoring, and HA failover (A/A, A/S).</p>
         </div>
-        <div class="flap-cue">↻ Hover to swap flap</div>
       </div>
       <div class="skill-face skill-back">
         <div class="skill-back-head">
@@ -1625,7 +1481,6 @@ li{margin:4px 0;color:#cbd5e1}
           </div>
           <p>XGS NGFW administration, firewall policies, NAT, SD-WAN/dual-ISP failover, IPS, web/application filtering, HTTPS decryption, IPsec/SSL VPN, Active Directory integration, Captive Portal, and user-based policies.</p>
         </div>
-        <div class="flap-cue">↻ Hover to swap flap</div>
       </div>
       <div class="skill-face skill-back">
         <div class="skill-back-head">
@@ -1653,7 +1508,6 @@ li{margin:4px 0;color:#cbd5e1}
           </div>
           <p>Active Directory user/permission administration, Group Policy enforcement, authentication/password policies, AD backup/restore, access troubleshooting, and documentation.</p>
         </div>
-        <div class="flap-cue">↻ Hover to swap flap</div>
       </div>
       <div class="skill-face skill-back">
         <div class="skill-back-head">
@@ -1667,9 +1521,11 @@ li{margin:4px 0;color:#cbd5e1}
 </div>
 </section>
 
+<!-- =====================================================================
+     5. CERTIFICATIONS (WHEEL ON LEFT SIDE)
+     ===================================================================== -->
 <section class="section">
 <h2 class="section-title"><span>Certifications</span></h2>
-<p class="cert-hint">Click on any certification badge (especially <strong>Palo Alto Networks</strong>) to view all verified certificates from Google Drive.</p>
 <div class="cert-grid">
   <button type="button" class="cert-badge palo-alto" onclick="openCertModal(0)"><span class="cert-icon">&#128274;</span> Palo Alto Networks Cloud Security</button>
   <button type="button" class="cert-badge palo-alto" onclick="openCertModal(1)"><span class="cert-icon">&#128274;</span> Palo Alto Networks Endpoint Security</button>
@@ -1682,6 +1538,9 @@ li{margin:4px 0;color:#cbd5e1}
 </div>
 </section>
 
+<!-- =====================================================================
+     6. EDUCATION (WHEEL ON RIGHT SIDE)
+     ===================================================================== -->
 <section class="section">
 <h2 class="section-title"><span>Education</span></h2>
 <div class="education-row"><strong>Bachelor of Computer Science — Nagpur University, Nagpur</strong><span class="date">2020 – 2023</span></div>
@@ -1782,14 +1641,14 @@ const CERTIFICATES = [
 function renderTabs(activeIdx) {
   const tabs = document.getElementById("modalTabs");
   tabs.innerHTML = CERTIFICATES.map((cert, idx) =>
-    `<button type="button" class="tab-btn ${idx === activeIdx ? 'active' : ''}" onclick="selectCert(${idx})">${cert.name}</button>`
+    `<button type="button" class="tab-btn ${idx === activeIdx ? 'active' : ''}" onclick="selectCert(${idx})">0${idx + 1}. ${cert.name}</button>`
   ).join("");
 }
 
 function selectCert(idx) {
   const cert = CERTIFICATES[idx];
   renderTabs(idx);
-  document.getElementById("modalTitle").textContent = cert.name + " (" + cert.issuer + ")";
+  document.getElementById("modalTitle").textContent = "0" + (idx + 1) + " // " + cert.name + " (" + cert.issuer + ")";
   document.getElementById("fallbackHeading").textContent = cert.name + " — " + cert.issuer;
   const img = document.getElementById("certImage");
   const fallback = document.getElementById("certFallback");
@@ -1813,29 +1672,26 @@ function closeCertModal() {
 </script>
 
 <!-- =====================================================================
-     ANIMATED CORE COMPONENTS — script
+     CORE COMPONENTS DATA & RENDERER (1 to 4 Serialized)
      ===================================================================== -->
 <script>
 (function () {
   const CORE_DOMAINS = [
     {
       id: 'firewalls',
-      rackUnit: 'UNIT-01 // PERIMETER & ZERO-TRUST',
+      rackUnit: '01 // PERIMETER & ZERO-TRUST',
       title: 'Firewalls & Network Security',
       accent: 'cyan',
       themeClasses: {
         badgeBg: 'bg-cyan-500/10',
         badgeText: 'text-cyan-300',
         badgeBorder: 'border-cyan-500/30',
-        badgeHover: 'hover:bg-cyan-500/25 hover:border-cyan-400 hover:text-white hover:shadow-[0_0_15px_rgba(34,211,238,0.35)]',
+        badgeHover: 'hover:bg-cyan-500/25 hover:border-cyan-400 hover:text-white',
         iconBg: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-400',
         ledColor: 'bg-cyan-400',
-        rippleColor: 'rgba(34, 211, 238, 0.45)',
         headerGradient: 'from-cyan-400 to-blue-400'
       },
-      iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-                </svg>`,
+      iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>`,
       skills: [
         'Fortinet FortiGate (F40)',
         'Sophos Firewall (XGS 2100)',
@@ -1853,22 +1709,19 @@ function closeCertModal() {
     },
     {
       id: 'routing',
-      rackUnit: 'UNIT-02 // CORE & ACCESS FABRIC',
+      rackUnit: '02 // CORE & ACCESS FABRIC',
       title: 'Routing, Switching & Wi-Fi',
       accent: 'emerald',
       themeClasses: {
         badgeBg: 'bg-emerald-500/10',
         badgeText: 'text-emerald-300',
         badgeBorder: 'border-emerald-500/30',
-        badgeHover: 'hover:bg-emerald-500/25 hover:border-emerald-400 hover:text-white hover:shadow-[0_0_15px_rgba(52,211,153,0.35)]',
+        badgeHover: 'hover:bg-emerald-500/25 hover:border-emerald-400 hover:text-white',
         iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400',
         ledColor: 'bg-emerald-400',
-        rippleColor: 'rgba(52, 211, 153, 0.45)',
         headerGradient: 'from-emerald-400 to-teal-300'
       },
-      iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
-                </svg>`,
+      iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" /></svg>`,
       skills: [
         'Multi-VLAN Segmentation',
         'Router-on-a-Stick (RoS)',
@@ -1889,22 +1742,19 @@ function closeCertModal() {
     },
     {
       id: 'systems',
-      rackUnit: 'UNIT-03 // DIRECTORY & UNIFIED COMMS',
+      rackUnit: '03 // DIRECTORY & UNIFIED COMMS',
       title: 'Systems, Identity & Voice',
       accent: 'purple',
       themeClasses: {
         badgeBg: 'bg-purple-500/10',
         badgeText: 'text-purple-300',
         badgeBorder: 'border-purple-500/30',
-        badgeHover: 'hover:bg-purple-500/25 hover:border-purple-400 hover:text-white hover:shadow-[0_0_15px_rgba(168,85,247,0.35)]',
+        badgeHover: 'hover:bg-purple-500/25 hover:border-purple-400 hover:text-white',
         iconBg: 'bg-purple-500/15 border-purple-500/30 text-purple-400',
         ledColor: 'bg-purple-400',
-        rippleColor: 'rgba(168, 85, 247, 0.45)',
         headerGradient: 'from-purple-400 to-indigo-400'
       },
-      iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" />
-                </svg>`,
+      iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" /></svg>`,
       skills: [
         'Windows Server 2012 R2 (ADDC)',
         'Active Directory (AD)',
@@ -1916,22 +1766,19 @@ function closeCertModal() {
     },
     {
       id: 'monitoring',
-      rackUnit: 'UNIT-04 // SOC/NOC TELEMETRY & SECOPS',
+      rackUnit: '04 // SOC/NOC TELEMETRY & SECOPS',
       title: 'Monitoring & Security Tools',
       accent: 'amber',
       themeClasses: {
         badgeBg: 'bg-amber-500/10',
         badgeText: 'text-amber-300',
         badgeBorder: 'border-amber-500/30',
-        badgeHover: 'hover:bg-amber-500/25 hover:border-amber-400 hover:text-white hover:shadow-[0_0_15px_rgba(251,191,36,0.35)]',
+        badgeHover: 'hover:bg-amber-500/25 hover:border-amber-400 hover:text-white',
         iconBg: 'bg-amber-500/15 border-amber-500/30 text-amber-400',
         ledColor: 'bg-amber-400',
-        rippleColor: 'rgba(251, 191, 36, 0.45)',
         headerGradient: 'from-amber-400 to-orange-400'
       },
-      iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
-                </svg>`,
+      iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" /></svg>`,
       skills: [
         'Wireshark',
         'PuTTY',
@@ -1950,501 +1797,61 @@ function closeCertModal() {
     }
   ];
 
-  const TOTAL_MODULES = CORE_DOMAINS.reduce((s, d) => s + d.skills.length, 0);
-
-  let activeDomainFilter = 'all';
-  let currentSearchQuery = '';
-  let isPacketSimBoosted = true;
-  let isRadarViewActive = false;
-
-  const stage = document.getElementById('coreStage');
   const domainsGrid = document.getElementById('domainsGrid');
-  const skillSearchInput = document.getElementById('skillSearchInput');
-  const clearSearchBtn = document.getElementById('clearSearchBtn');
-  const searchStatusBar = document.getElementById('searchStatusBar');
-  const searchStatusText = document.getElementById('searchStatusText');
-  const resetAllBtn = document.getElementById('resetAllBtn');
-  const inspectorTitle = document.getElementById('inspectorTitle');
-  const inspectorBadge = document.getElementById('inspectorBadge');
+  CORE_DOMAINS.forEach((domain) => {
+    const card = document.createElement('article');
+    card.className = 'rack-card relative rounded-2xl p-6 sm:p-7 overflow-hidden flex flex-col justify-between';
+    card.setAttribute('data-accent', domain.accent);
 
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, m => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[m]));
-  }
+    const pillsHtml = domain.skills.map((skill, sIdx) => `
+      <span class="skill-pill px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium border ${domain.themeClasses.badgeBg} ${domain.themeClasses.badgeText} ${domain.themeClasses.badgeBorder}">
+        <span class="relative z-10 flex items-center gap-1.5">
+          <span class="font-mono text-[10px] opacity-75">${sIdx + 1}.</span>
+          ${skill}
+        </span>
+      </span>
+    `).join('');
 
-  function highlightText(text, query) {
-    if (!query) return escapeHtml(text);
-    const escapedQuery = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp('(' + escapedQuery + ')', 'gi');
-    return escapeHtml(text).replace(regex, '<mark class="bg-cyan-400/35 text-white rounded px-0.5">$1</mark>');
-  }
-
-  function renderDomainCards() {
-    domainsGrid.innerHTML = '';
-    const query = currentSearchQuery.trim().toLowerCase();
-    let totalMatchedSkills = 0;
-    let visibleCardsCount = 0;
-
-    CORE_DOMAINS.forEach((domain, index) => {
-      if (activeDomainFilter !== 'all' && activeDomainFilter !== domain.id) return;
-
-      const matchingSkills = domain.skills.filter(skill => skill.toLowerCase().includes(query));
-      if (query !== '' && matchingSkills.length === 0) return;
-
-      visibleCardsCount++;
-      totalMatchedSkills += query ? matchingSkills.length : domain.skills.length;
-
-      const card = document.createElement('article');
-      card.className = 'rack-card relative rounded-2xl p-6 sm:p-7 overflow-hidden animate-card-enter flex flex-col justify-between';
-      card.setAttribute('data-accent', domain.accent);
-      card.style.animationDelay = `${index * 110}ms`;
-
-      const pillsHtml = domain.skills.map(skill => {
-        const isMatch = query !== '' && skill.toLowerCase().includes(query);
-        const isDimmed = query !== '' && !isMatch;
-        const matchExtraClass = isMatch ? 'matched ring-2 ring-white/70 bg-white/15 text-white shadow-lg' : '';
-        const dimmedExtraClass = isDimmed ? 'dimmed' : '';
-
-        return `
-          <button type="button"
-            data-skill="${skill.replace(/"/g, '&quot;')}"
-            data-domain="${domain.title.replace(/"/g, '&quot;')}"
-            data-ripple="${domain.themeClasses.rippleColor}"
-            class="skill-pill px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium border ${domain.themeClasses.badgeBg} ${domain.themeClasses.badgeText} ${domain.themeClasses.badgeBorder} ${domain.themeClasses.badgeHover} ${matchExtraClass} ${dimmedExtraClass}">
-            <span class="relative z-10 flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full ${domain.themeClasses.ledColor} opacity-80"></span>
-              ${highlightText(skill, query)}
-            </span>
-          </button>
-        `;
-      }).join('');
-
-      card.innerHTML = `
-        <div class="card-scanline"></div>
-
-        <div>
-          <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800/90">
-            <span class="font-mono text-[11px] tracking-widest text-slate-400 uppercase">
-              ${domain.rackUnit}
-            </span>
-
-            <div class="flex items-center gap-2 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">
-              <span class="text-[10px] font-mono text-slate-400">PWR</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="text-[10px] font-mono text-slate-400 ml-1">LINK</span>
-              <span class="w-2 h-2 rounded-full ${domain.themeClasses.ledColor} led-blink-fast"></span>
-              <span class="text-[10px] font-mono text-slate-400 ml-1">ACT</span>
-              <span class="w-2 h-2 rounded-full ${domain.themeClasses.ledColor} led-blink-slow"></span>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4 mb-6">
-            <div class="p-3 rounded-2xl border ${domain.themeClasses.iconBg} shrink-0 shadow-inner">
-              ${domain.iconSvg}
-            </div>
-            <div>
-              <h2 class="text-xl sm:text-2xl font-bold bg-gradient-to-r ${domain.themeClasses.headerGradient} bg-clip-text text-transparent" style="margin:0;letter-spacing:normal;text-transform:none">
-                ${escapeHtml(domain.title)}
-              </h2>
-              <p class="text-xs font-mono text-slate-400 mt-1" style="margin-bottom:0">
-                ${domain.skills.length} VERIFIED PLATFORMS &amp; PROTOCOLS
-              </p>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap gap-2.5">
-            ${pillsHtml}
+    card.innerHTML = `
+      <div>
+        <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800/90">
+          <span class="font-mono text-[11px] tracking-widest text-slate-400 uppercase">${domain.rackUnit}</span>
+          <div class="flex items-center gap-2 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">
+            <span class="text-[10px] font-mono text-slate-400">ONLINE</span>
+            <span class="w-2 h-2 rounded-full ${domain.themeClasses.ledColor} led-blink-fast"></span>
           </div>
         </div>
-
-        <div class="mt-6 pt-3.5 border-t border-slate-800/60 flex items-center justify-between text-[11px] font-mono text-slate-500">
-          <span>STATUS: OPERATIONAL</span>
-          <span>HA-CLUSTER // SYNCED</span>
-        </div>
-      `;
-
-      domainsGrid.appendChild(card);
-    });
-
-    if (visibleCardsCount === 0) {
-      domainsGrid.innerHTML = `
-        <div class="col-span-1 lg:col-span-2 rack-card rounded-2xl p-10 text-center">
-          <div class="inline-flex p-3 rounded-2xl bg-slate-800/80 text-slate-400 mb-3">
-            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
-            </svg>
+        <div class="flex items-start gap-4 mb-5">
+          <div class="p-3 rounded-2xl border ${domain.themeClasses.iconBg} shrink-0">${domain.iconSvg}</div>
+          <div>
+            <h2 class="text-xl font-bold bg-gradient-to-r ${domain.themeClasses.headerGradient} bg-clip-text text-transparent" style="margin:0;text-transform:none">
+              ${domain.title}
+            </h2>
+            <p class="text-xs font-mono text-slate-400 mt-1" style="margin-bottom:0">
+              ${domain.skills.length} VERIFIED PLATFORMS &amp; PROTOCOLS
+            </p>
           </div>
-          <h3 class="text-lg font-bold text-white" style="margin:0">No Matching Network Modules Found</h3>
-          <p class="text-sm text-slate-400 mt-1">No skill or platform matched "<span class="text-cyan-400 font-mono">${escapeHtml(currentSearchQuery)}</span>".</p>
-          <button type="button" id="emptyResetBtn" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-mono hover:bg-cyan-500/30 transition-all cursor-pointer">
-            RESET SEARCH &amp; FILTERS
-          </button>
         </div>
-      `;
-      const emptyBtn = document.getElementById('emptyResetBtn');
-      if (emptyBtn) emptyBtn.addEventListener('click', resetFilters);
-    }
-
-    if (query !== '' || activeDomainFilter !== 'all') {
-      searchStatusBar.classList.remove('hidden');
-      searchStatusText.textContent = `ACTIVE VIEW: ${visibleCardsCount} Domain(s) // ${totalMatchedSkills} Module(s) Highlighted`;
-    } else {
-      searchStatusBar.classList.add('hidden');
-    }
-
-    attachPillInteractions();
-  }
-
-  function attachPillInteractions() {
-    domainsGrid.querySelectorAll('.skill-pill').forEach(pill => {
-      pill.addEventListener('click', function (e) {
-        const rect = this.getBoundingClientRect();
-        const ripple = document.createElement('span');
-        ripple.className = 'ripple-circle';
-        ripple.style.left = `${e.clientX - rect.left}px`;
-        ripple.style.top = `${e.clientY - rect.top}px`;
-        ripple.style.backgroundColor = this.getAttribute('data-ripple');
-        this.appendChild(ripple);
-        setTimeout(() => ripple.remove(), 650);
-
-        const skillName = this.getAttribute('data-skill');
-        const domainName = this.getAttribute('data-domain');
-        inspectorTitle.innerHTML = `<span class="text-cyan-400 font-mono">[${escapeHtml(domainName)}]</span> &rarr; <span class="text-white">${escapeHtml(skillName)}</span>`;
-        inspectorBadge.textContent = 'PACKET BURST SENT // COPIED';
-        inspectorBadge.className = 'px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 font-mono text-xs text-emerald-300';
-
-        copyToClipboardSafe(skillName);
-        spawnCanvasBurst(6);
-      });
-    });
-  }
-
-  function copyToClipboardSafe(text) {
-    try {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      tempInput.style.position = 'fixed';
-      tempInput.style.opacity = '0';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-    } catch (err) { /* ignore */ }
-  }
-
-  // ---- Filter tabs, search, reset ----
-  document.querySelectorAll('.filter-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.filter-tab').forEach(t => {
-        t.classList.remove('active', 'bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
-        t.classList.add('bg-slate-800/70', 'text-slate-300', 'border-slate-700/80');
-      });
-      tab.classList.add('active', 'bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
-      tab.classList.remove('bg-slate-800/70', 'text-slate-300', 'border-slate-700/80');
-
-      activeDomainFilter = tab.getAttribute('data-filter');
-      renderDomainCards();
-      spawnCanvasBurst(4);
-    });
+        <div class="flex flex-wrap gap-2.5">${pillsHtml}</div>
+      </div>
+    `;
+    domainsGrid.appendChild(card);
   });
-
-  skillSearchInput.addEventListener('input', (e) => {
-    currentSearchQuery = e.target.value;
-    clearSearchBtn.classList.toggle('hidden', currentSearchQuery === '');
-    renderDomainCards();
-  });
-
-  clearSearchBtn.addEventListener('click', () => {
-    skillSearchInput.value = '';
-    currentSearchQuery = '';
-    clearSearchBtn.classList.add('hidden');
-    renderDomainCards();
-  });
-
-  function resetFilters() {
-    activeDomainFilter = 'all';
-    currentSearchQuery = '';
-    skillSearchInput.value = '';
-    clearSearchBtn.classList.add('hidden');
-
-    document.querySelectorAll('.filter-tab').forEach((t, idx) => {
-      if (idx === 0) {
-        t.classList.add('active', 'bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
-        t.classList.remove('bg-slate-800/70', 'text-slate-300', 'border-slate-700/80');
-      } else {
-        t.classList.remove('active', 'bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
-        t.classList.add('bg-slate-800/70', 'text-slate-300', 'border-slate-700/80');
-      }
-    });
-
-    renderDomainCards();
-  }
-  resetAllBtn.addEventListener('click', resetFilters);
-
-  // ---- Packet stream toggle ----
-  const togglePacketSimBtn = document.getElementById('togglePacketSimBtn');
-  const simDot = document.getElementById('simDot');
-  const simBtnLabel = document.getElementById('simBtnLabel');
-
-  togglePacketSimBtn.addEventListener('click', () => {
-    isPacketSimBoosted = !isPacketSimBoosted;
-    if (isPacketSimBoosted) {
-      simBtnLabel.textContent = 'PACKET STREAM: ACTIVE';
-      simDot.classList.add('led-blink-fast', 'bg-cyan-400');
-      simDot.classList.remove('bg-slate-500');
-      spawnCanvasBurst(8);
-    } else {
-      simBtnLabel.textContent = 'PACKET STREAM: STANDBY';
-      simDot.classList.remove('led-blink-fast', 'bg-cyan-400');
-      simDot.classList.add('bg-slate-500');
-    }
-  });
-
-  // ---- Topology view ----
-  const toggleRadarViewBtn = document.getElementById('toggleRadarViewBtn');
-  const exitRadarBtn = document.getElementById('exitRadarBtn');
-  const appWrapper = document.getElementById('appWrapper');
-  const radarOverlayControls = document.getElementById('radarOverlayControls');
-
-  function setRadarView(active) {
-    isRadarViewActive = active;
-    if (active) {
-      appWrapper.classList.add('opacity-10', 'pointer-events-none', 'scale-[0.98]');
-      radarOverlayControls.classList.remove('hidden');
-      spawnCanvasBurst(12);
-    } else {
-      appWrapper.classList.remove('opacity-10', 'pointer-events-none', 'scale-[0.98]');
-      radarOverlayControls.classList.add('hidden');
-    }
-  }
-  toggleRadarViewBtn.addEventListener('click', () => setRadarView(true));
-  exitRadarBtn.addEventListener('click', () => setRadarView(false));
-
-  // ---- Live packet counter ----
-  const livePacketCounter = document.getElementById('livePacketCounter');
-  let basePacketRate = 14820;
-  setInterval(() => {
-    const delta = isPacketSimBoosted
-      ? Math.floor(Math.random() * 480) - 180
-      : Math.floor(Math.random() * 40) - 20;
-    basePacketRate = Math.max(1200, basePacketRate + delta);
-    if (!isPacketSimBoosted && basePacketRate > 3400) basePacketRate = 2850;
-    if (isPacketSimBoosted && basePacketRate < 11000) basePacketRate = 14500;
-    livePacketCounter.innerHTML = `PACKETS ROUTED: <strong class="text-cyan-400">${basePacketRate.toLocaleString()}</strong> pkt/s`;
-  }, 1200);
-
-  // ---- Canvas: live network topology (contained in Core Components stage) ----
-  const canvas = document.getElementById('networkCanvas');
-  const ctx = canvas.getContext('2d');
-
-  let width = 0;
-  let height = 0;
-  let initArea = 0;
-  let nodes = [];
-  let packets = [];
-
-  const NODE_TYPES = [
-    { label: 'FW-CORE', color: '#22d3ee' },
-    { label: 'SW-DIST', color: '#34d399' },
-    { label: 'AD-DC',   color: '#a855f7' },
-    { label: 'SIEM',    color: '#fbbf24' }
-  ];
-
-  function resizeCanvas() {
-    const w = Math.max(1, Math.floor(stage.clientWidth));
-    const h = Math.max(1, Math.floor(stage.clientHeight));
-    if (w === width && h === height) return;
-    width = canvas.width = w;
-    height = canvas.height = h;
-
-    const area = width * height;
-    if (nodes.length === 0 || Math.abs(area - initArea) / Math.max(initArea, 1) > 0.4) {
-      initTopologyNodes();
-    } else {
-      nodes.forEach(n => {
-        n.x = Math.min(Math.max(n.x, 20), width - 20);
-        n.y = Math.min(Math.max(n.y, 20), height - 20);
-      });
-    }
-  }
-
-  function initTopologyNodes() {
-    nodes = [];
-    packets = [];
-    const area = width * height;
-    initArea = area;
-    const nodeCount = Math.min(38, Math.max(16, Math.floor(area / 42000)));
-
-    for (let i = 0; i < nodeCount; i++) {
-      const type = NODE_TYPES[i % NODE_TYPES.length];
-      nodes.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        radius: Math.random() * 2 + 2.5,
-        color: type.color,
-        label: type.label,
-        pulsePhase: Math.random() * Math.PI * 2
-      });
-    }
-    spawnCanvasBurst(14);
-  }
-
-  function spawnCanvasBurst(count) {
-    if (nodes.length < 2) return;
-    for (let i = 0; i < count; i++) {
-      const startIdx = Math.floor(Math.random() * nodes.length);
-      let targetIdx = -1;
-      const maxDist = Math.min(260, Math.max(160, width * 0.22));
-      for (let attempt = 0; attempt < 10; attempt++) {
-        const candidate = Math.floor(Math.random() * nodes.length);
-        if (candidate !== startIdx) {
-          const dx = nodes[candidate].x - nodes[startIdx].x;
-          const dy = nodes[candidate].y - nodes[startIdx].y;
-          if (Math.hypot(dx, dy) < maxDist) { targetIdx = candidate; break; }
-        }
-      }
-      if (targetIdx !== -1) {
-        packets.push({
-          from: startIdx,
-          to: targetIdx,
-          progress: 0,
-          speed: (Math.random() * 0.015 + 0.012) * (isPacketSimBoosted ? 1.35 : 0.45),
-          color: nodes[startIdx].color
-        });
-      }
-    }
-  }
-
-  function animateTopology() {
-    ctx.clearRect(0, 0, width, height);
-
-    const connectionDist = Math.min(240, Math.max(145, width * 0.19));
-    const baseOpacityMultiplier = isRadarViewActive ? 1.9 : 1.0;
-
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      n.x += n.vx * (isPacketSimBoosted ? 1 : 0.35);
-      n.y += n.vy * (isPacketSimBoosted ? 1 : 0.35);
-      n.pulsePhase += 0.04;
-      if (n.x < 20 || n.x > width - 20) n.vx *= -1;
-      if (n.y < 20 || n.y > height - 20) n.vy *= -1;
-    }
-
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const dx = nodes[j].x - nodes[i].x;
-        const dy = nodes[j].y - nodes[i].y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < connectionDist) {
-          const alpha = (1 - dist / connectionDist) * 0.22 * baseOpacityMultiplier;
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(nodes[j].x, nodes[j].y);
-          ctx.strokeStyle = `rgba(56, 189, 248, ${Math.min(0.55, alpha)})`;
-          ctx.lineWidth = isRadarViewActive ? 1.2 : 0.85;
-          ctx.stroke();
-        }
-      }
-    }
-
-    const desiredPackets = isPacketSimBoosted ? 22 : 6;
-    if (packets.length < desiredPackets && Math.random() < 0.25) spawnCanvasBurst(2);
-
-    for (let i = packets.length - 1; i >= 0; i--) {
-      const p = packets[i];
-      const nodeA = nodes[p.from];
-      const nodeB = nodes[p.to];
-      if (!nodeA || !nodeB) { packets.splice(i, 1); continue; }
-
-      p.progress += p.speed;
-      if (p.progress >= 1) {
-        if (Math.random() < 0.45 && packets.length < 35) {
-          p.from = p.to;
-          p.progress = 0;
-          for (let k = 0; k < nodes.length; k++) {
-            if (k !== p.from && Math.hypot(nodes[k].x - nodeB.x, nodes[k].y - nodeB.y) < connectionDist) {
-              p.to = k;
-              break;
-            }
-          }
-          if (p.from === p.to) packets.splice(i, 1);
-        } else {
-          packets.splice(i, 1);
-        }
-        continue;
-      }
-
-      const px = nodeA.x + (nodeB.x - nodeA.x) * p.progress;
-      const py = nodeA.y + (nodeB.y - nodeA.y) * p.progress;
-
-      ctx.beginPath();
-      ctx.arc(px, py, isRadarViewActive ? 3.2 : 2.3, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = p.color;
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      const pulseRadius = n.radius + Math.sin(n.pulsePhase) * 1.2;
-
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, pulseRadius + 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = `${n.color}18`;
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-      ctx.fillStyle = n.color;
-      ctx.fill();
-
-      if (isRadarViewActive) {
-        ctx.font = '10px "JetBrains Mono", monospace';
-        ctx.fillStyle = 'rgba(226, 232, 240, 0.75)';
-        ctx.fillText(`${n.label}-0${(i % 9) + 1}`, n.x + 8, n.y + 3);
-      }
-    }
-
-    requestAnimationFrame(animateTopology);
-  }
-
-  // ---- Init ----
-  function start() {
-    inspectorBadge.textContent = `READY // ${TOTAL_MODULES} MODULES`;
-    renderDomainCards();
-    resizeCanvas();
-    animateTopology();
-    if (window.ResizeObserver) {
-      new ResizeObserver(resizeCanvas).observe(stage);
-    } else {
-      window.addEventListener('resize', resizeCanvas);
-    }
-  }
-
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start);
 })();
 </script>
 
 <!-- =====================================================================
-     KEY INFRASTRUCTURE — half-donut dial script
+     KEY INFRASTRUCTURE PROJECTS — LEFT SIDE WHEEL (1, 2, 3 SERIAL ORDER)
      ===================================================================== -->
 <script>
 (function () {
-  var R = 195;            // mid-radius of the band (px)
-  var GAP = 40;           // degrees between projects on the dial
-  var INTRO_OFFSET = 115; // items start below the arc and rotate in
+  var R = 195;
+  var GAP = 38;
+  var INTRO_OFFSET = 115;
 
-  // To use a real client logo image, add:  logoImg: 'path/to/logo.png'
   var PROJECTS = [
     {
       short: 'L’Oréal', place: 'Hyderabad',
-      logoHtml: '<span class="lg-serif">L’ORÉAL</span><small>HYD</small>',
       title: 'Full-Stack Cisco Meraki Core/Distribution Migration &amp; Wireless Deployment — L’Oréal (Hyderabad)',
       tech: 'Cisco Meraki MS Switches (Core, Distribution &amp; Access), Switch Stacking, Cisco Meraki MR Access Points, Meraki Cloud Dashboard, Multi-SSID &amp; VLAN Segmentation',
       bullets: [
@@ -2456,7 +1863,6 @@ function closeCertModal() {
     },
     {
       short: 'Platinum ONE Group', place: 'CBD Belapur',
-      logoHtml: '<span class="lg-big">P<i>1</i></span><small>PLATINUM</small>',
       title: 'Enterprise Network, Security &amp; Unified Communications Infrastructure — Platinum ONE Group, CBD Belapur',
       tech: 'Sophos XGS Firewall, Cisco Catalyst Switches (Core, Distribution &amp; Access), Router-on-a-Stick (RoS), Active Directory, HPE Aruba APs, Multi-VLAN/SSID, Captive Portal, IP-PBX (IVR)',
       bullets: [
@@ -2468,7 +1874,6 @@ function closeCertModal() {
     },
     {
       short: 'Cottage Wi-Fi 7', place: 'Mahabaleshwar',
-      logoHtml: '<svg viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/><path d="M9.5 15.5a3.5 3.5 0 015 0M8 13.2a6 6 0 018 0"/></svg><small>COTTAGE</small>',
       title: 'Cottage Network &amp; Wi-Fi 7 Infrastructure — Mahabaleshwar',
       tech: 'Fortinet FortiGate Firewall, Dual-ISP Failover/SD-WAN, TP-Link Omada (Fiber Core &amp; Access Switches), Fiber Backbone, Wi-Fi 7 Indoor &amp; Outdoor APs, Multi-VLAN Segmentation',
       bullets: [
@@ -2490,9 +1895,9 @@ function closeCertModal() {
   var N = PROJECTS.length;
   var selected = null, introDone = false, token = 0;
 
-  function baseAng(i) { return (i - (N - 1) / 2) * GAP; }
+  // Starts at index 0 (Number 1) at the pointer (0 deg) and goes sequentially 1 -> 2 -> 3
+  function baseAng(i) { return i * GAP; }
 
-  // separators between segments (rotate together with the band)
   for (var k = -2; k <= N + 2; k++) {
     var sp = document.createElement('div');
     sp.className = 'orbit-spoke';
@@ -2501,22 +1906,23 @@ function closeCertModal() {
   }
 
   var items = PROJECTS.map(function (p, i) {
+    var serial = i + 1;
+    var serialPad = serial < 10 ? '0' + serial : '' + serial;
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'orbit-item';
-    b.setAttribute('aria-label', p.short + ' — ' + p.place + ' project details');
+    b.setAttribute('aria-label', serialPad + '. ' + p.short + ' — ' + p.place);
     b.setAttribute('aria-expanded', 'false');
-    var face = p.logoImg ? '<img src="' + p.logoImg + '" alt="' + p.short + ' logo">' : p.logoHtml;
-    b.innerHTML = '<span class="orbit-chip">' + face + '</span>' +
-      '<span class="orbit-txt"><b>PROJECT 0' + (i + 1) + '</b><em>' + p.short + '</em></span>';
+    b.innerHTML =
+      '<span class="orbit-chip">' + serial + '</span>' +
+      '<span class="orbit-txt"><b>' + serialPad + ' // PROJECT</b><em>' + p.short + '</em></span>';
     b.addEventListener('click', function () { select(i); });
     ring.appendChild(b);
     return b;
   });
 
-  // Printable list (the dial is hidden in print so the PDF keeps all project details)
-  printBox.innerHTML = PROJECTS.map(function (p) {
-    return '<div class="project"><div class="project-head"><h3>' + p.title + '</h3></div>' +
+  printBox.innerHTML = PROJECTS.map(function (p, i) {
+    return '<div class="project"><div class="project-head"><h3>' + (i + 1) + '. ' + p.title + '</h3></div>' +
       '<p class="tech"><strong>Technologies:</strong> ' + p.tech + '</p><ul>' +
       p.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>';
   }).join('');
@@ -2527,7 +1933,7 @@ function closeCertModal() {
     items.forEach(function (b, i) {
       if (mq.matches) { b.style.transform = ''; b.style.opacity = ''; b.style.transitionDelay = ''; return; }
       var ang = baseAng(i) + rot + (introDone ? 0 : INTRO_OFFSET);
-      b.style.transitionDelay = introDone ? '0ms' : (i * 160) + 'ms';
+      b.style.transitionDelay = introDone ? '0ms' : (i * 150) + 'ms';
       b.style.transform = 'rotate(' + ang + 'deg) translateX(' + R + 'px)';
       b.style.opacity = introDone ? '1' : '0';
     });
@@ -2535,11 +1941,12 @@ function closeCertModal() {
 
   function fill(i) {
     var p = PROJECTS[i];
+    var serialPad = (i + 1) < 10 ? '0' + (i + 1) : '' + (i + 1);
     detail.scrollTop = 0;
     detail.innerHTML =
       '<button type="button" class="od-close" aria-label="Close details">&times;</button>' +
-      '<div class="od-tag">PROJECT 0' + (i + 1) + ' // ' + p.place.toUpperCase() + '</div>' +
-      '<h3>' + p.title + '</h3><div class="od-line"></div>' +
+      '<div class="od-tag">NO. ' + serialPad + ' // ' + p.place.toUpperCase() + '</div>' +
+      '<h3>' + (i + 1) + '. ' + p.title + '</h3><div class="od-line"></div>' +
       '<p class="tech"><strong>Technologies:</strong> ' + p.tech + '</p>' +
       '<h4>Key Work</h4><div class="od-line"></div>' +
       '<ul>' + p.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>';
@@ -2564,7 +1971,6 @@ function closeCertModal() {
       fill(i);
       detail.classList.add('open');
       stage.classList.add('is-open');
-      if (mq.matches && detail.scrollIntoView) detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, delay);
   }
 
@@ -2577,19 +1983,9 @@ function closeCertModal() {
     layout();
   }
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && selected !== null) { close(); return; }
-    if (!stage.contains(document.activeElement)) return;
-    var step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
-    if (!step) return;
-    e.preventDefault();
-    var next = selected === null ? (step > 0 ? 0 : N - 1) : (selected + step + N) % N;
-    select(next);
-    items[next].focus();
-  });
-  if (mq.addEventListener) mq.addEventListener('change', layout); else if (mq.addListener) mq.addListener(layout);
-
+  if (mq.addEventListener) mq.addEventListener('change', layout);
   layout();
+
   function runIntro() {
     if (introDone) return;
     introDone = true;
@@ -2599,7 +1995,7 @@ function closeCertModal() {
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { runIntro(); io.disconnect(); } });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.25 });
     io.observe(stage);
   } else {
     runIntro();
@@ -2608,118 +2004,271 @@ function closeCertModal() {
 </script>
 
 <!-- =====================================================================
-     MATCHING ROTATING DIALS — five profile sections
+     ALL OTHER SECTIONS — ALTERNATING LEFT & RIGHT WHEELS + 1-BASED SERIALS
      ===================================================================== -->
 <script>
 (function(){
   'use strict';
-  var configs=[
-    {heading:'Experience',selector:'.item',prefix:'ROLE',intro:'Select a career milestone. The dial rotates to the selected role and opens its responsibilities.'},
-    {heading:'Core Components',selector:'.rack-card',prefix:'CORE',intro:'Select an infrastructure domain to inspect its platforms, components and operational capabilities.'},
-    {heading:'Technical Skills',selector:'.skill-flip-card',prefix:'SKILL',intro:'Select a technical skill group to inspect the technologies and hands-on capabilities.'},
-    {heading:'Certifications',selector:'.cert-badge',prefix:'CERT',intro:'Select a certification to view its details. Certificate badges retain their original verification links/actions.'},
-    {heading:'Education',selector:'.education-row',prefix:'EDU',intro:'Select an academic qualification to view the institution and study period.'}
+  var configs = [
+    {
+      heading: 'Core Components',
+      selector: '.rack-card',
+      prefix: 'CORE',
+      side: 'left',
+      intro: 'Select module 01 to 04 on the left wheel. Each domain rotates to the pointer starting from 1.'
+    },
+    {
+      heading: 'Experience',
+      selector: '.item',
+      prefix: 'EXP',
+      side: 'right',
+      intro: 'Select milestone 01 to 04 on the right wheel to inspect roles and responsibilities.'
+    },
+    {
+      heading: 'Technical Skills',
+      selector: '.skill-flip-card',
+      prefix: 'SKILL',
+      side: 'right',
+      intro: 'Select skill 01 to 06 on the right wheel to inspect technical architecture and deployment notes.'
+    },
+    {
+      heading: 'Certifications',
+      selector: '.cert-badge',
+      prefix: 'CERT',
+      side: 'left',
+      intro: 'Select certification 01 to 08 on the left wheel to view credential details.'
+    },
+    {
+      heading: 'Education',
+      selector: '.education-row',
+      prefix: 'EDU',
+      side: 'right',
+      intro: 'Select education 01 or 02 on the right wheel to view institution and timeline.'
+    }
   ];
-  var R=195,GAP=40,INTRO_OFFSET=115;
-  var wheelSequence=0;
 
-  function cleanText(el){return (el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();}
-  function safeTitle(el,index){
-    var h=el.querySelector('h2,h3,strong');
-    var t=h?cleanText(h):cleanText(el);
-    if(!t)t='Profile item '+(index+1);
-    return t.length>34?t.slice(0,32)+'…':t;
+  var R = 195, GAP = 34, INTRO_OFFSET = 115;
+
+  function cleanText(el) { return (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim(); }
+
+  function safeTitle(el, index) {
+    var h = el.querySelector('h2,h3,strong');
+    var t = h ? cleanText(h) : cleanText(el);
+    t = t.replace(/^▸\s*/, '').replace(/ACTIVE DUTY/g, '').trim();
+    if (!t) t = 'Item ' + (index + 1);
+    return t.length > 30 ? t.slice(0, 28) + '…' : t;
   }
-  function makeStage(section,config,source,records){
-    var direction=(wheelSequence++ % 2 === 0) ? 1 : -1; // alternate clockwise / counter-clockwise
-    var stage=document.createElement('div');
-    stage.setAttribute('data-rotation-direction', direction > 0 ? 'clockwise' : 'counter-clockwise');
-    stage.classList.add(direction > 0 ? 'wheel-clockwise' : 'wheel-counter-clockwise');
-    stage.className='orbit-stage orbit-stage-extra';
-    stage.setAttribute('data-wheel-for',config.heading.toLowerCase().replace(/\s+/g,'-'));
-    stage.innerHTML='<div class="orbit-center"><div class="orbit-rings" aria-hidden="true"><div class="orbit-disc orbit-disc-ticks"></div><div class="orbit-disc orbit-band"></div></div><div class="orbit-disc orbit-edge-out" aria-hidden="true"></div><div class="orbit-disc orbit-edge-in" aria-hidden="true"></div><div class="orbit-disc orbit-disc-inner" aria-hidden="true"></div><div class="orbit-disc orbit-wedge" aria-hidden="true"></div><div class="orbit-hub" aria-hidden="true"><span>'+config.prefix+'<br>DATA</span></div><div class="orbit-ring"></div></div><div class="orbit-link" aria-hidden="true"></div><div class="orbit-intro"><div class="od-tag">SELECT '+config.prefix+'</div><h3>'+config.heading+'</h3><div class="od-line"></div><p>'+config.intro+'</p></div><div class="orbit-detail" role="region" aria-live="polite" aria-label="'+config.heading+' details"></div>';
-    section.insertBefore(stage,source===section?records[0].element:source);
-    if(source!==section) source.classList.add('wheel-source-hidden');
-    else records.forEach(function(rec){rec.element.classList.add('wheel-source-hidden');});
-    var ring=stage.querySelector('.orbit-ring'),rings=stage.querySelector('.orbit-rings'),detail=stage.querySelector('.orbit-detail');
-    var mq=window.matchMedia('(max-width:1000px)'),n=records.length,selected=null,introDone=false,token=0;
-    function base(i){return (i-(n-1)/2)*GAP;}
-    for(var k=-2;k<=n+2;k++){
-      var sp=document.createElement('div');sp.className='orbit-spoke';
-      sp.style.transform='rotate('+(direction*(base(0)-GAP/2+k*GAP))+'deg) translateX(120px)';rings.appendChild(sp);
+
+  function makeStage(section, config, source, records) {
+    var isRight = config.side === 'right';
+    var stage = document.createElement('div');
+    stage.className = 'orbit-stage orbit-stage-extra ' + (isRight ? 'wheel-right' : 'wheel-left');
+    stage.setAttribute('data-wheel-for', config.heading.toLowerCase().replace(/\s+/g, '-'));
+
+    var maxPad = records.length < 10 ? '0' + records.length : '' + records.length;
+
+    stage.innerHTML =
+      '<div class="orbit-center">' +
+        '<div class="orbit-rings" aria-hidden="true">' +
+          '<div class="orbit-disc orbit-disc-ticks"></div>' +
+          '<div class="orbit-disc orbit-band"></div>' +
+        '</div>' +
+        '<div class="orbit-disc orbit-edge-out" aria-hidden="true"></div>' +
+        '<div class="orbit-disc orbit-edge-in" aria-hidden="true"></div>' +
+        '<div class="orbit-disc orbit-disc-inner" aria-hidden="true"></div>' +
+        '<div class="orbit-disc orbit-wedge" aria-hidden="true"></div>' +
+        '<div class="orbit-hub" aria-hidden="true"><span>' + config.prefix + '<br>01–' + maxPad + '</span></div>' +
+        '<div class="orbit-ring"></div>' +
+      '</div>' +
+      '<div class="orbit-link" aria-hidden="true"></div>' +
+      '<div class="orbit-intro">' +
+        '<div class="od-tag">SELECT ' + config.prefix + ' (01 – ' + maxPad + ')</div>' +
+        '<h3>' + config.heading + '</h3>' +
+        '<div class="od-line"></div>' +
+        '<p>' + config.intro + '</p>' +
+      '</div>' +
+      '<div class="orbit-detail" role="region" aria-live="polite" aria-label="' + config.heading + ' details"></div>';
+
+    section.insertBefore(stage, source === section ? records[0].element : source);
+    if (source !== section) source.classList.add('wheel-source-hidden');
+    else records.forEach(function (rec) { rec.element.classList.add('wheel-source-hidden'); });
+
+    var ring = stage.querySelector('.orbit-ring'),
+        rings = stage.querySelector('.orbit-rings'),
+        detail = stage.querySelector('.orbit-detail');
+
+    var mq = window.matchMedia('(max-width:1000px)'),
+        n = records.length,
+        selected = null,
+        introDone = false,
+        token = 0;
+
+    // 1st item (index 0) always starts at pointer (0 deg on left wheel, 180 deg on right wheel)
+    // Subsequent items follow in ascending serial order (1, 2, 3...)
+    function base(i) {
+      return isRight ? (180 - i * GAP) : (i * GAP);
     }
-    var buttons=records.map(function(rec,i){
-      var b=document.createElement('button');b.type='button';b.className='orbit-item';
-      b.setAttribute('aria-label',rec.title+' details');b.setAttribute('aria-expanded','false');
-      b.innerHTML='<span class="orbit-chip"><span style="font:700 12px ui-monospace;color:#00e5ff">'+(i+1)+'</span></span><span class="orbit-txt"><b>'+config.prefix+' '+(i+1)+'</b><em></em></span>';
-      b.querySelector('em').textContent=rec.short;
-      b.addEventListener('click',function(){select(i);});ring.appendChild(b);return b;
+
+    for (var k = -2; k <= n + 2; k++) {
+      var sp = document.createElement('div');
+      sp.className = 'orbit-spoke';
+      var spAng = isRight ? (180 + GAP / 2 - k * GAP) : (-GAP / 2 + k * GAP);
+      sp.style.transform = 'rotate(' + spAng + 'deg) translateX(120px)';
+      rings.appendChild(sp);
+    }
+
+    var buttons = records.map(function (rec, i) {
+      var serial = i + 1;
+      var serialPad = serial < 10 ? '0' + serial : '' + serial;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'orbit-item';
+      b.setAttribute('aria-label', serialPad + '. ' + rec.title);
+      b.setAttribute('aria-expanded', 'false');
+      b.innerHTML =
+        '<span class="orbit-chip">' + serial + '</span>' +
+        '<span class="orbit-txt"><b>' + serialPad + ' // ' + config.prefix + '</b><em></em></span>';
+      b.querySelector('em').textContent = rec.short;
+      b.addEventListener('click', function () { select(i); });
+      ring.appendChild(b);
+      return b;
     });
-    function layout(){
-      var rot=selected===null?0:-direction*base(selected);rings.style.transform='rotate('+rot+'deg)';
-      buttons.forEach(function(b,i){
-        if(mq.matches){b.style.transform='';b.style.opacity='';b.style.transitionDelay='';return;}
-        var a=direction*base(i)+rot+(introDone?0:direction*INTRO_OFFSET);
-        b.style.transitionDelay=introDone?'0ms':(i*110)+'ms';
-        b.style.transform='rotate('+a+'deg) translateX('+R+'px)';b.style.opacity=introDone?'1':'0';
+
+    function layout() {
+      var targetAng = isRight ? 180 : 0;
+      var rot = selected === null ? 0 : (targetAng - base(selected));
+      rings.style.transform = 'rotate(' + rot + 'deg)';
+
+      buttons.forEach(function (b, i) {
+        if (mq.matches) { b.style.transform = ''; b.style.opacity = ''; b.style.transitionDelay = ''; return; }
+        var a = base(i) + rot + (introDone ? 0 : (isRight ? -INTRO_OFFSET : INTRO_OFFSET));
+        b.style.transitionDelay = introDone ? '0ms' : (i * 110) + 'ms';
+        // Keep text upright on right-side wheel by counter-rotating the pill container
+        var upright = isRight ? ' rotate(180deg)' : '';
+        b.style.transform = 'rotate(' + a + 'deg) translateX(' + R + 'px)' + upright;
+        b.style.opacity = introDone ? '1' : '0';
       });
     }
-    function fill(i){
-      var rec=records[i];detail.scrollTop=0;
-      detail.innerHTML='<button type="button" class="od-close" aria-label="Close details">&times;</button><div class="od-tag">'+config.prefix+' '+(i+1)+' // PROFILE DATA</div><h3></h3><div class="od-line"></div><div class="wheel-detail-content"></div>';
-      detail.querySelector('h3').textContent=rec.title;
-      detail.querySelector('.wheel-detail-content').innerHTML=rec.html;
-      detail.querySelector('.od-close').addEventListener('click',close);
-      var certButton=detail.querySelector('.wheel-cert-open');
-      if(certButton)certButton.addEventListener('click',function(){openCertModal(Number(certButton.getAttribute('data-cert-index')));});
+
+    function fill(i) {
+      var rec = records[i];
+      var serial = i + 1;
+      var serialPad = serial < 10 ? '0' + serial : '' + serial;
+      detail.scrollTop = 0;
+      detail.innerHTML =
+        '<button type="button" class="od-close" aria-label="Close details">&times;</button>' +
+        '<div class="od-tag">NO. ' + serialPad + ' // ' + config.prefix + '</div>' +
+        '<h3></h3><div class="od-line"></div>' +
+        '<div class="wheel-detail-content"></div>';
+      detail.querySelector('h3').textContent = serial + '. ' + rec.fullTitle;
+      detail.querySelector('.wheel-detail-content').innerHTML = rec.html;
+      detail.querySelector('.od-close').addEventListener('click', close);
+
+      var certButton = detail.querySelector('.wheel-cert-open');
+      if (certButton) {
+        certButton.addEventListener('click', function () {
+          openCertModal(Number(certButton.getAttribute('data-cert-index')));
+        });
+      }
     }
-    function select(i){
-      if(selected===i){close();return;}
-      var reopen=selected!==null;selected=i;var t=++token;
-      buttons.forEach(function(b,k){b.classList.toggle('active',k===i);b.setAttribute('aria-expanded',k===i?'true':'false');});
-      detail.classList.remove('open');stage.classList.remove('is-open');layout();
-      setTimeout(function(){if(t!==token)return;fill(i);detail.classList.add('open');stage.classList.add('is-open');if(mq.matches&&detail.scrollIntoView)detail.scrollIntoView({behavior:'smooth',block:'nearest'});},mq.matches?0:(reopen?500:750));
+
+    function select(i) {
+      if (selected === i) { close(); return; }
+      var reopen = selected !== null;
+      selected = i;
+      var t = ++token;
+      buttons.forEach(function (b, k) {
+        b.classList.toggle('active', k === i);
+        b.setAttribute('aria-expanded', k === i ? 'true' : 'false');
+      });
+      detail.classList.remove('open');
+      stage.classList.remove('is-open');
+      layout();
+      setTimeout(function () {
+        if (t !== token) return;
+        fill(i);
+        detail.classList.add('open');
+        stage.classList.add('is-open');
+      }, mq.matches ? 0 : (reopen ? 500 : 750));
     }
-    function close(){selected=null;token++;buttons.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-expanded','false');});detail.classList.remove('open');stage.classList.remove('is-open');layout();}
-    stage.addEventListener('keydown',function(e){if(e.key==='Escape'&&selected!==null){close();return;}var step=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;if(!step)return;e.preventDefault();var next=selected===null?(step>0?0:n-1):(selected+step+n)%n;select(next);buttons[next].focus();});
-    if(mq.addEventListener)mq.addEventListener('change',layout);else if(mq.addListener)mq.addListener(layout);
+
+    function close() {
+      selected = null;
+      token++;
+      buttons.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-expanded', 'false'); });
+      detail.classList.remove('open');
+      stage.classList.remove('is-open');
+      layout();
+    }
+
+    if (mq.addEventListener) mq.addEventListener('change', layout);
     layout();
-    function intro(){if(introDone)return;introDone=true;stage.classList.add('in');layout();}
-    if('IntersectionObserver'in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){intro();io.disconnect();}});},{threshold:.2});io.observe(stage);}else intro();
+
+    function intro() {
+      if (introDone) return;
+      introDone = true;
+      stage.classList.add('in');
+      layout();
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { intro(); io.disconnect(); } });
+      }, { threshold: 0.2 });
+      io.observe(stage);
+    } else intro();
   }
-  function init(){
-    configs.forEach(function(c){
-      var section=Array.from(document.querySelectorAll('main .section')).find(function(sec){var h=sec.querySelector(':scope > .section-title');return h&&cleanText(h).toLowerCase()===c.heading.toLowerCase();});
-      if(!section||section.querySelector('.orbit-stage-extra'))return;
-      var source;
-      if(c.heading==='Core Components')source=section.querySelector('#coreStage');
-      else if(c.heading==='Experience')source=section;
-      else if(c.heading==='Technical Skills')source=section.querySelector('.skills-grid');
-      else if(c.heading==='Certifications')source=section.querySelector('.cert-grid');
-      else if(c.heading==='Education')source=section;
-      if(!source)return;
-      var nodes;
-      if(c.heading==='Experience')nodes=Array.from(section.querySelectorAll(':scope > .item'));
-      else if(c.heading==='Core Components')nodes=Array.from(section.querySelectorAll('.rack-card'));
-      else nodes=Array.from(source.querySelectorAll(c.selector));
-      if(!nodes.length)return;
-      var records=nodes.map(function(el,i){
-        var title=safeTitle(el,i),html=el.innerHTML;
-        if(c.heading==='Certifications'){
-          var certIndex=Array.prototype.indexOf.call(el.parentElement.children,el);
-          var issuer=(CERTIFICATES[certIndex]&&CERTIFICATES[certIndex].issuer)||'Certification provider';
-          var clone=el.cloneNode(true);clone.style.display='inline-flex';clone.style.cursor='default';clone.removeAttribute('onclick');
-          html='<div>'+clone.outerHTML+'</div><p><strong>Issued by:</strong> '+issuer+'</p><p>Open the certificate viewer to see the certificate preview and its Google Drive source.</p><button type="button" class="drive-cta wheel-cert-open" data-cert-index="'+certIndex+'">View Certificate Details &amp; Google Drive</button>';
-        }
-        return {title:title,short:title,html:html,element:el};
+
+  function init() {
+    configs.forEach(function (c) {
+      var section = Array.from(document.querySelectorAll('main .section')).find(function (sec) {
+        var h = sec.querySelector(':scope > .section-title');
+        return h && cleanText(h).toLowerCase() === c.heading.toLowerCase();
       });
-      makeStage(section,c,source,records);
+      if (!section || section.querySelector('.orbit-stage-extra')) return;
+
+      var source;
+      if (c.heading === 'Core Components') source = section.querySelector('#coreStage');
+      else if (c.heading === 'Experience') source = section;
+      else if (c.heading === 'Technical Skills') source = section.querySelector('.skills-grid');
+      else if (c.heading === 'Certifications') source = section.querySelector('.cert-grid');
+      else if (c.heading === 'Education') source = section;
+      if (!source) return;
+
+      var nodes;
+      if (c.heading === 'Experience') nodes = Array.from(section.querySelectorAll(':scope > .item'));
+      else if (c.heading === 'Core Components') nodes = Array.from(section.querySelectorAll('.rack-card'));
+      else nodes = Array.from(source.querySelectorAll(c.selector));
+      if (!nodes.length) return;
+
+      var records = nodes.map(function (el, i) {
+        var shortTitle = safeTitle(el, i);
+        var h = el.querySelector('h2,h3,strong');
+        var fullTitle = h ? cleanText(h).replace(/^▸\s*/, '') : shortTitle;
+        var html = el.innerHTML;
+
+        if (c.heading === 'Certifications') {
+          var certIndex = Array.prototype.indexOf.call(el.parentElement.children, el);
+          var issuer = (CERTIFICATES[certIndex] && CERTIFICATES[certIndex].issuer) || 'Certification provider';
+          var clone = el.cloneNode(true);
+          clone.style.display = 'inline-flex';
+          clone.style.cursor = 'default';
+          clone.removeAttribute('onclick');
+          html =
+            '<div>' + clone.outerHTML + '</div>' +
+            '<p><strong>Issued by:</strong> ' + issuer + '</p>' +
+            '<p>Open the certificate viewer to see the certificate preview and its Google Drive source.</p>' +
+            '<button type="button" class="drive-cta wheel-cert-open" data-cert-index="' + certIndex + '">View Certificate Details &amp; Google Drive</button>';
+        }
+        return { title: shortTitle, short: shortTitle, fullTitle: fullTitle, html: html, element: el };
+      });
+
+      makeStage(section, c, source, records);
     });
   }
-  function start(){init();}
-  if(document.readyState==='complete')setTimeout(start,80);else window.addEventListener('load',function(){setTimeout(start,80);});
+
+  if (document.readyState === 'complete') setTimeout(init, 80);
+  else window.addEventListener('load', function () { setTimeout(init, 80); });
 })();
 </script>
-
 </body>
 </html>
