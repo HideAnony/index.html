@@ -43,6 +43,14 @@ body{
 }
 a{color:inherit;text-decoration:none}
 
+/* ===== FIX 1: these elements use "hidden" + "flex" together; force hidden to win ===== */
+#radarOverlayControls.hidden,
+#searchStatusBar.hidden,
+#clearSearchBtn.hidden{display:none!important}
+
+/* ===== FIX 2: stop unstyled buttons (e.g. "Reset Filters") showing the browser's white default ===== */
+button{background:transparent;color:inherit;font:inherit}
+
 @keyframes pulseGlow{
   0%,100%{transform:scale(1);opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.75),0 0 10px var(--hud-green)}
   50%{transform:scale(1.18);opacity:.85;box-shadow:0 0 0 7px rgba(34,197,94,0),0 0 16px var(--hud-green)}
@@ -1118,7 +1126,7 @@ li{margin:4px 0;color:#cbd5e1}
       <h1>YOGESH MESHRAM</h1>
       <p class="role">Network &amp; Security Engineer | Network Manager</p>
       <div class="contact">
-        <a href="mailto:yogeshdmeshram823@gmail.com">&#9993; yogeshmeshram823@gmail.com</a>
+        <a href="mailto:yogeshmeshram823@gmail.com">&#9993; yogeshmeshram823@gmail.com</a>
         <a href="tel:+919322223533">&#9742; +91 9322223533</a>
         <a href="https://linkedin.com/in/yogesh-d-meshram-" target="_blank" rel="noopener noreferrer">&#128279; linkedin.com/in/yogesh-d-meshram-</a>
       </div>
