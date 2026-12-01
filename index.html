@@ -1118,6 +1118,8 @@ li{margin:4px 0;color:#cbd5e1}
 .orbit-rings{position:absolute;left:0;top:0;width:0;height:0;z-index:0;transition:transform 1.2s cubic-bezier(.5,1.2,.4,1)}
 .orbit-stage.in .orbit-rings{animation:orbitIntro 1.8s cubic-bezier(.22,1,.36,1)}
 @keyframes orbitIntro{from{transform:rotate(-150deg)}}
+.orbit-stage-extra.wheel-counter-clockwise.in .orbit-rings{animation-name:orbitIntroReverse}
+@keyframes orbitIntroReverse{from{transform:rotate(150deg)}}
 .orbit-disc{position:absolute;border-radius:50%;pointer-events:none}
 .orbit-band{width:540px;height:540px;left:-270px;top:-270px;background:radial-gradient(circle closest-side,rgba(0,229,255,.05) 40%,rgba(0,229,255,.12) 62%,rgba(2,132,199,.28) 100%);-webkit-mask:radial-gradient(circle closest-side,transparent 119px,#000 120px);mask:radial-gradient(circle closest-side,transparent 119px,#000 120px)}
 .orbit-edge-out{width:540px;height:540px;left:-270px;top:-270px;border:2px solid rgba(0,229,255,.6);box-shadow:0 0 36px rgba(0,229,255,.25)}
@@ -1191,6 +1193,38 @@ li{margin:4px 0;color:#cbd5e1}
   .orbit-stage{display:none!important}
   .orbit-print{display:block!important}
 }
+
+/* =====================================================================
+   MATCHING ROTATING DIALS — Experience / Core / Skills / Certifications / Education
+   ===================================================================== */
+.orbit-stage-extra{margin-bottom:4px;height:640px}
+.orbit-stage-extra .orbit-intro h3{font-size:21px}
+.orbit-stage-extra .orbit-detail{left:315px}
+.orbit-stage-extra .wheel-detail-content{padding-bottom:8px}
+.orbit-stage-extra .wheel-detail-content h4{margin:18px 0 6px;color:var(--hud-cyan);font-size:14px}
+.orbit-stage-extra .wheel-detail-content p{margin:8px 0;color:#cbd5e1;font-size:13px;line-height:1.6}
+.orbit-stage-extra .wheel-detail-content ul{margin:8px 0;padding-left:19px}
+.orbit-stage-extra .wheel-detail-content li{font-size:13px;line-height:1.55;margin:5px 0}
+.orbit-stage-extra .wheel-detail-content .item,
+.orbit-stage-extra .wheel-detail-content .project,
+.orbit-stage-extra .wheel-detail-content .education-row{margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+.orbit-stage-extra .wheel-detail-content .item::before{display:none}
+.orbit-stage-extra .wheel-detail-content .skill-flip-card{min-height:0}
+.orbit-stage-extra .wheel-detail-content .skill-flip-inner{min-height:0;transform:none!important}
+.orbit-stage-extra .wheel-detail-content .skill-face{position:static;min-height:0;transform:none!important;backface-visibility:visible;padding:0;background:transparent;border:0;box-shadow:none}
+.orbit-stage-extra .wheel-detail-content .skill-back{display:none}
+.orbit-stage-extra .wheel-detail-content .skill-front{display:block}
+.wheel-source-hidden{display:none!important}
+@media(max-width:1000px){
+  .orbit-stage-extra{height:auto;margin-bottom:4px}
+  .orbit-stage-extra .orbit-detail{left:auto}
+}
+@media print{
+  .orbit-stage-extra{display:none!important}
+  .wheel-source-hidden{display:block!important}
+  #coreStage.wheel-source-hidden{display:block!important}
+}
+
 </style>
 </head>
 <body>
@@ -2572,5 +2606,120 @@ function closeCertModal() {
   }
 })();
 </script>
+
+<!-- =====================================================================
+     MATCHING ROTATING DIALS — five profile sections
+     ===================================================================== -->
+<script>
+(function(){
+  'use strict';
+  var configs=[
+    {heading:'Experience',selector:'.item',prefix:'ROLE',intro:'Select a career milestone. The dial rotates to the selected role and opens its responsibilities.'},
+    {heading:'Core Components',selector:'.rack-card',prefix:'CORE',intro:'Select an infrastructure domain to inspect its platforms, components and operational capabilities.'},
+    {heading:'Technical Skills',selector:'.skill-flip-card',prefix:'SKILL',intro:'Select a technical skill group to inspect the technologies and hands-on capabilities.'},
+    {heading:'Certifications',selector:'.cert-badge',prefix:'CERT',intro:'Select a certification to view its details. Certificate badges retain their original verification links/actions.'},
+    {heading:'Education',selector:'.education-row',prefix:'EDU',intro:'Select an academic qualification to view the institution and study period.'}
+  ];
+  var R=195,GAP=40,INTRO_OFFSET=115;
+  var wheelSequence=0;
+
+  function cleanText(el){return (el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();}
+  function safeTitle(el,index){
+    var h=el.querySelector('h2,h3,strong');
+    var t=h?cleanText(h):cleanText(el);
+    if(!t)t='Profile item '+(index+1);
+    return t.length>34?t.slice(0,32)+'…':t;
+  }
+  function makeStage(section,config,source,records){
+    var direction=(wheelSequence++ % 2 === 0) ? 1 : -1; // alternate clockwise / counter-clockwise
+    var stage=document.createElement('div');
+    stage.setAttribute('data-rotation-direction', direction > 0 ? 'clockwise' : 'counter-clockwise');
+    stage.classList.add(direction > 0 ? 'wheel-clockwise' : 'wheel-counter-clockwise');
+    stage.className='orbit-stage orbit-stage-extra';
+    stage.setAttribute('data-wheel-for',config.heading.toLowerCase().replace(/\s+/g,'-'));
+    stage.innerHTML='<div class="orbit-center"><div class="orbit-rings" aria-hidden="true"><div class="orbit-disc orbit-disc-ticks"></div><div class="orbit-disc orbit-band"></div></div><div class="orbit-disc orbit-edge-out" aria-hidden="true"></div><div class="orbit-disc orbit-edge-in" aria-hidden="true"></div><div class="orbit-disc orbit-disc-inner" aria-hidden="true"></div><div class="orbit-disc orbit-wedge" aria-hidden="true"></div><div class="orbit-hub" aria-hidden="true"><span>'+config.prefix+'<br>DATA</span></div><div class="orbit-ring"></div></div><div class="orbit-link" aria-hidden="true"></div><div class="orbit-intro"><div class="od-tag">SELECT '+config.prefix+'</div><h3>'+config.heading+'</h3><div class="od-line"></div><p>'+config.intro+'</p></div><div class="orbit-detail" role="region" aria-live="polite" aria-label="'+config.heading+' details"></div>';
+    section.insertBefore(stage,source===section?records[0].element:source);
+    if(source!==section) source.classList.add('wheel-source-hidden');
+    else records.forEach(function(rec){rec.element.classList.add('wheel-source-hidden');});
+    var ring=stage.querySelector('.orbit-ring'),rings=stage.querySelector('.orbit-rings'),detail=stage.querySelector('.orbit-detail');
+    var mq=window.matchMedia('(max-width:1000px)'),n=records.length,selected=null,introDone=false,token=0;
+    function base(i){return (i-(n-1)/2)*GAP;}
+    for(var k=-2;k<=n+2;k++){
+      var sp=document.createElement('div');sp.className='orbit-spoke';
+      sp.style.transform='rotate('+(direction*(base(0)-GAP/2+k*GAP))+'deg) translateX(120px)';rings.appendChild(sp);
+    }
+    var buttons=records.map(function(rec,i){
+      var b=document.createElement('button');b.type='button';b.className='orbit-item';
+      b.setAttribute('aria-label',rec.title+' details');b.setAttribute('aria-expanded','false');
+      b.innerHTML='<span class="orbit-chip"><span style="font:700 12px ui-monospace;color:#00e5ff">'+(i+1)+'</span></span><span class="orbit-txt"><b>'+config.prefix+' '+(i+1)+'</b><em></em></span>';
+      b.querySelector('em').textContent=rec.short;
+      b.addEventListener('click',function(){select(i);});ring.appendChild(b);return b;
+    });
+    function layout(){
+      var rot=selected===null?0:-direction*base(selected);rings.style.transform='rotate('+rot+'deg)';
+      buttons.forEach(function(b,i){
+        if(mq.matches){b.style.transform='';b.style.opacity='';b.style.transitionDelay='';return;}
+        var a=direction*base(i)+rot+(introDone?0:direction*INTRO_OFFSET);
+        b.style.transitionDelay=introDone?'0ms':(i*110)+'ms';
+        b.style.transform='rotate('+a+'deg) translateX('+R+'px)';b.style.opacity=introDone?'1':'0';
+      });
+    }
+    function fill(i){
+      var rec=records[i];detail.scrollTop=0;
+      detail.innerHTML='<button type="button" class="od-close" aria-label="Close details">&times;</button><div class="od-tag">'+config.prefix+' '+(i+1)+' // PROFILE DATA</div><h3></h3><div class="od-line"></div><div class="wheel-detail-content"></div>';
+      detail.querySelector('h3').textContent=rec.title;
+      detail.querySelector('.wheel-detail-content').innerHTML=rec.html;
+      detail.querySelector('.od-close').addEventListener('click',close);
+      var certButton=detail.querySelector('.wheel-cert-open');
+      if(certButton)certButton.addEventListener('click',function(){openCertModal(Number(certButton.getAttribute('data-cert-index')));});
+    }
+    function select(i){
+      if(selected===i){close();return;}
+      var reopen=selected!==null;selected=i;var t=++token;
+      buttons.forEach(function(b,k){b.classList.toggle('active',k===i);b.setAttribute('aria-expanded',k===i?'true':'false');});
+      detail.classList.remove('open');stage.classList.remove('is-open');layout();
+      setTimeout(function(){if(t!==token)return;fill(i);detail.classList.add('open');stage.classList.add('is-open');if(mq.matches&&detail.scrollIntoView)detail.scrollIntoView({behavior:'smooth',block:'nearest'});},mq.matches?0:(reopen?500:750));
+    }
+    function close(){selected=null;token++;buttons.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-expanded','false');});detail.classList.remove('open');stage.classList.remove('is-open');layout();}
+    stage.addEventListener('keydown',function(e){if(e.key==='Escape'&&selected!==null){close();return;}var step=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;if(!step)return;e.preventDefault();var next=selected===null?(step>0?0:n-1):(selected+step+n)%n;select(next);buttons[next].focus();});
+    if(mq.addEventListener)mq.addEventListener('change',layout);else if(mq.addListener)mq.addListener(layout);
+    layout();
+    function intro(){if(introDone)return;introDone=true;stage.classList.add('in');layout();}
+    if('IntersectionObserver'in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){intro();io.disconnect();}});},{threshold:.2});io.observe(stage);}else intro();
+  }
+  function init(){
+    configs.forEach(function(c){
+      var section=Array.from(document.querySelectorAll('main .section')).find(function(sec){var h=sec.querySelector(':scope > .section-title');return h&&cleanText(h).toLowerCase()===c.heading.toLowerCase();});
+      if(!section||section.querySelector('.orbit-stage-extra'))return;
+      var source;
+      if(c.heading==='Core Components')source=section.querySelector('#coreStage');
+      else if(c.heading==='Experience')source=section;
+      else if(c.heading==='Technical Skills')source=section.querySelector('.skills-grid');
+      else if(c.heading==='Certifications')source=section.querySelector('.cert-grid');
+      else if(c.heading==='Education')source=section;
+      if(!source)return;
+      var nodes;
+      if(c.heading==='Experience')nodes=Array.from(section.querySelectorAll(':scope > .item'));
+      else if(c.heading==='Core Components')nodes=Array.from(section.querySelectorAll('.rack-card'));
+      else nodes=Array.from(source.querySelectorAll(c.selector));
+      if(!nodes.length)return;
+      var records=nodes.map(function(el,i){
+        var title=safeTitle(el,i),html=el.innerHTML;
+        if(c.heading==='Certifications'){
+          var certIndex=Array.prototype.indexOf.call(el.parentElement.children,el);
+          var issuer=(CERTIFICATES[certIndex]&&CERTIFICATES[certIndex].issuer)||'Certification provider';
+          var clone=el.cloneNode(true);clone.style.display='inline-flex';clone.style.cursor='default';clone.removeAttribute('onclick');
+          html='<div>'+clone.outerHTML+'</div><p><strong>Issued by:</strong> '+issuer+'</p><p>Open the certificate viewer to see the certificate preview and its Google Drive source.</p><button type="button" class="drive-cta wheel-cert-open" data-cert-index="'+certIndex+'">View Certificate Details &amp; Google Drive</button>';
+        }
+        return {title:title,short:title,html:html,element:el};
+      });
+      makeStage(section,c,source,records);
+    });
+  }
+  function start(){init();}
+  if(document.readyState==='complete')setTimeout(start,80);else window.addEventListener('load',function(){setTimeout(start,80);});
+})();
+</script>
+
 </body>
 </html>
